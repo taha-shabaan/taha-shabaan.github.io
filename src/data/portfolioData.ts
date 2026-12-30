@@ -75,14 +75,26 @@ export const PROFILE = {
 
 export const WHATSAPP_URL = 'https://wa.me/201147846428?s=t';
 
+export const HERO_STACK_PILLS: { label: string; highlight?: boolean }[] = [
+  { label: 'Go' },
+  { label: 'Node.js' },
+  { label: 'TypeScript' },
+  { label: 'React', highlight: true },
+  { label: 'PostgreSQL' },
+  { label: 'Python' },
+  { label: 'LangChain', highlight: true },
+  { label: 'LangGraph', highlight: true },
+  { label: 'RAG', highlight: true },
+];
+
 export const STUDIO_COPY = {
   statusPill: {
     en: 'Building ERP Systems @ Namy · Available for Remote Engineering',
     ar: 'أطوّر أنظمة ERP في Namy · متاح للعمل عن بُعد',
   },
   badge: {
-    en: 'Go · Node.js · TypeScript · PostgreSQL · Python AI',
-    ar: 'Go · Node.js · TypeScript · PostgreSQL · Python AI',
+    en: 'Go · Node.js · TypeScript · React · PostgreSQL · Python · LangChain · LangGraph · RAG',
+    ar: 'Go · Node.js · TypeScript · React · PostgreSQL · Python · LangChain · LangGraph · RAG',
   },
   name: {
     en: 'Taha Shabaan',
@@ -265,7 +277,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
         'Leopard (leopardegy.net): تقليص وقت إدخال المنتجات بنسبة 80% لأكثر من 1,000 منتج متفرع عبر استيراد CSV/Excel، وربط Paymob (+3 طرق دفع) مع إدارة الموردين والتحليلات المالية وإهلاك الأصول.',
       ],
     },
-    stack: ['NestJS', 'Next.js', 'Node.js', 'PostgreSQL', 'MongoDB', 'Paymob', 'Kashier', 'Bosta', 'AWS S3'],
+    stack: ['React', 'Next.js', 'NestJS', 'Node.js', 'PostgreSQL', 'MongoDB', 'Paymob', 'Kashier', 'Bosta', 'AWS S3'],
   },
   {
     id: 'exp-mednet',
@@ -290,7 +302,7 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
         'تطوير مساعد طبي ذكي بـ Agentic RAG في Python للإجابة على أسئلة المرضى باستخدام LangGraph وTool Calling وGemini وQwen وPinecone.',
       ],
     },
-    stack: ['Go', 'Fiber', 'GORM', 'PostgreSQL', 'PostGIS', 'Casbin', 'Python', 'LangGraph', 'Gemini', 'Qwen', 'Pinecone'],
+    stack: ['Go', 'Fiber', 'GORM', 'PostgreSQL', 'PostGIS', 'Casbin', 'Python', 'LangChain', 'LangGraph', 'RAG', 'Gemini', 'Qwen', 'Pinecone'],
   },
 ];
 
@@ -374,7 +386,7 @@ sales.Register(router, queries, accounting.OnInvoice, vat.CalcLine)`,
         'ترحيل الوسائط من Azure Blob إلى AWS S3 بلا روابط مكسورة مع إشعارات WhatsApp والرقابة وحماية Cloudflare Turnstile.',
       ],
     },
-    stack: ['NestJS', 'Next.js', 'PostgreSQL', 'Paymob', 'Kashier', 'Bosta', 'AWS S3', 'Azure Blob', 'Turnstile'],
+    stack: ['React', 'Next.js', 'NestJS', 'PostgreSQL', 'Paymob', 'Kashier', 'Bosta', 'AWS S3', 'Azure Blob', 'Turnstile'],
     codeSnippet: {
       label: 'Shared Payment Adapter + Verified S3 Cutover',
       language: 'ts',
@@ -432,7 +444,7 @@ export const STAGE_METADATA: Record<SystemId, { code: string; name: string; sub:
   genzapp: { code: 'SYS-02', name: 'GenZ', sub: 'Paymob + Kashier · Bosta · Azure → AWS S3' },
   leopard: { code: 'SYS-03', name: 'Leopard', sub: '1,000+ SKUs (-80%) · Paymob · ERP/CRM' },
   refund: { code: 'EXP-02', name: 'Refund API Platform', sub: '-65% PG Latency · Recursive CTEs · Iyzico' },
-  mednet: { code: 'EXP-04', name: 'Medical Network (MedNet)', sub: 'GIST · PostGIS · Casbin · LangGraph RAG' },
+  mednet: { code: 'EXP-04', name: 'Medical Network (MedNet)', sub: 'GIST · PostGIS · Casbin · LangChain / LangGraph RAG' },
 };
 
 export const STAGE_SIMULATIONS: Record<SystemId, StageSimulationSpec> = {
@@ -536,8 +548,8 @@ export const STAGE_SIMULATIONS: Record<SystemId, StageSimulationSpec> = {
         ar: '[2/3] رادار PostGIS ← مسح جغرافي لأقرب العيادات والمعامل والصيدليات',
       },
       {
-        en: '[3/3] LangGraph RAG → Query → Pinecone vectors → Gemini/Qwen grounded medical Q&A',
-        ar: '[3/3] وكيل LangGraph ← استرجاع Pinecone واستدلال Gemini/Qwen لإجابات موثّقة',
+        en: '[3/3] LangChain + LangGraph RAG → Query → Pinecone vectors → Gemini/Qwen grounded Q&A',
+        ar: '[3/3] وكيل LangChain وLangGraph RAG ← استرجاع Pinecone واستدلال Gemini/Qwen',
       },
     ],
   },
@@ -599,18 +611,18 @@ export const BLUEPRINT_SCENARIOS: BlueprintScenario[] = [
       en: 'Build a clinic booking system that cannot double-book, finds nearby providers, and answers patient questions with RAG.',
       ar: 'بناء نظام حجز عيادات يمنع تداخل المواعيد، يبحث عن أقرب المزودين، ويجيب عن أسئلة المرضى بـ RAG.',
     },
-    keywords: ['rag', 'ai', 'agent', 'langgraph', 'gemini', 'medical', 'health', 'clinic', 'booking', 'postgis', 'casbin', 'ذكاء', 'طبي', 'حجز'],
+    keywords: ['rag', 'ai', 'agent', 'langchain', 'langgraph', 'gemini', 'medical', 'health', 'clinic', 'booking', 'postgis', 'casbin', 'react', 'ذكاء', 'طبي', 'حجز'],
     boundedContexts: {
-      en: 'Go (Fiber, GORM) Clinical Core, PostgreSQL GIST Scheduler, PostGIS Geospatial Search, Casbin RBAC, Python LangGraph AI Service.',
-      ar: 'نواة عيادية بـ Go (Fiber وGORM)، مجدول GIST في PostgreSQL، بحث جغرافي PostGIS، صلاحيات Casbin، وخدمة LangGraph في Python.',
+      en: 'Go (Fiber, GORM) Clinical Core, React/Next.js Portal, PostgreSQL GIST Scheduler, PostGIS Geospatial Search, Casbin RBAC, Python LangChain/LangGraph AI Service.',
+      ar: 'نواة عيادية بـ Go (Fiber وGORM)، واجهة React/Next.js، مجدول GIST في PostgreSQL، بحث جغرافي PostGIS، صلاحيات Casbin، وخدمة LangChain/LangGraph في Python.',
     },
     databaseStrategy: {
       en: 'PostgreSQL EXCLUDE USING GIST constraints on (provider_id, slot_range) inside Go transactions + PostGIS spatial indexing.',
       ar: 'قيود EXCLUDE USING GIST في PostgreSQL داخل معاملات Go مع فهارس PostGIS الجغرافية.',
     },
     aiRagIntegration: {
-      en: 'Python LangGraph agentic workflow with structured tool calling, Pinecone vector retrieval, and Gemini/Qwen reasoning.',
-      ar: 'سير عمل LangGraph بلغة Python مع Tool Calling واسترجاع متجهي من Pinecone واستدلال عبر Gemini وQwen.',
+      en: 'Python LangChain & LangGraph agentic RAG workflow with structured tool calling, Pinecone vector retrieval, and Gemini/Qwen reasoning.',
+      ar: 'سير عمل Agentic RAG بـ LangChain وLangGraph في Python مع Tool Calling واسترجاع متجهي من Pinecone واستدلال عبر Gemini وQwen.',
     },
     productionGuarantees: {
       en: 'ACID zero double-bookings under concurrent load, Casbin role isolation, email OTP auth, and grounded medical Q&A.',
@@ -621,10 +633,10 @@ export const BLUEPRINT_SCENARIOS: BlueprintScenario[] = [
         systemId: 'mednet',
         scrollTargetKey: 'exp-mednet',
         name: 'MedNet (Experience)',
-        proof: { en: 'GIST + PostGIS + Casbin + LangGraph RAG', ar: 'قيود GIST + PostGIS + Casbin + LangGraph' },
+        proof: { en: 'GIST + PostGIS + LangChain/LangGraph RAG', ar: 'قيود GIST + PostGIS + LangChain/LangGraph RAG' },
       },
     ],
-    recommendedStack: ['Go', 'Fiber', 'GORM', 'PostgreSQL', 'PostGIS', 'Casbin', 'Python', 'LangGraph', 'Pinecone'],
+    recommendedStack: ['React', 'Go', 'PostgreSQL', 'PostGIS', 'Python', 'LangChain', 'LangGraph', 'RAG', 'Pinecone'],
   },
   {
     id: 'bp-fintech',

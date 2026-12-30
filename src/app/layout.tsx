@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://portfolio-gamma-pied-97.vercel.app';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://taha-shabaan.online';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Taha Shabaan — AI Software Engineer | Go, Node.js, PostgreSQL & RAG',
+  title: 'Taha Shabaan — AI Software Engineer | Go, React, PostgreSQL, LangChain, LangGraph & RAG',
   description:
     'Software engineer who builds the parts of a product where mistakes cost money: payments, inventory, accounting, and bookings. Shipped ERP modules in Go, added payments and shipping to a live marketplace, cut critical PostgreSQL query latency by up to 65%, and builds AI agents & RAG workflows in Python.',
   keywords: [
@@ -44,8 +44,11 @@ export const metadata: Metadata = {
     'Go',
     'Node.js',
     'TypeScript',
+    'React',
+    'Next.js',
     'PostgreSQL',
     'Python',
+    'LangChain',
     'LangGraph',
     'RAG',
     'DDD',
@@ -73,7 +76,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Taha Shabaan — AI Software Engineer',
     description:
-      'Go · Node.js · TypeScript · PostgreSQL · Python AI Agents & RAG. Interactive 3D Engineering Portfolio.',
+      'Go · Node.js · TypeScript · React · PostgreSQL · Python · LangChain · LangGraph & RAG. Interactive 3D Engineering Portfolio.',
     images: ['/media/taha-portrait.jpg'],
   },
   robots: {

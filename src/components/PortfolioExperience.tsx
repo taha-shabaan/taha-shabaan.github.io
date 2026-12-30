@@ -30,6 +30,7 @@ import {
   BLUEPRINT_SCENARIOS,
   BlueprintScenario,
   EXPERIENCE_ITEMS,
+  HERO_STACK_PILLS,
   Locale,
   matchBlueprintScenario,
   PROFILE,
@@ -341,8 +342,19 @@ export function PortfolioExperience() {
                 <p className={`text-base font-medium text-zinc-300 sm:text-xl ${isAr ? 'leading-[1.7]' : 'leading-[1.45]'}`}>
                   {t(STUDIO_COPY.heroHeadlineSub)}
                 </p>
-                <div dir="ltr" className="font-mono text-[11px] text-sky-400/90 sm:text-xs">
-                  {STUDIO_COPY.badge.en}
+                <div dir="ltr" className="flex flex-wrap gap-1.5 pt-1">
+                  {HERO_STACK_PILLS.map((pill) => (
+                    <span
+                      key={pill.label}
+                      className={`rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium ${
+                        pill.highlight
+                          ? 'border-sky-400/40 bg-sky-500/15 text-sky-200'
+                          : 'border-white/10 bg-[#111319] text-zinc-300'
+                      }`}
+                    >
+                      {pill.label}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>

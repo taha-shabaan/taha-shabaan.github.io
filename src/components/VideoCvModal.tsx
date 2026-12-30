@@ -44,7 +44,7 @@ export function VideoCvModal({ open, onClose, locale }: VideoCvModalProps) {
                 {locale === 'ar' ? 'طه شعبان — الفيديو التعريفي (2:47)' : 'Taha Shabaan — Video CV (2:47)'}
               </div>
               <div className="hidden truncate font-mono text-[11px] text-zinc-400 sm:block">
-                AI Software Engineer · Go · Node.js · TypeScript · PostgreSQL · Python
+                AI Software Engineer · Go · Node.js · React · PostgreSQL · LangChain · LangGraph · RAG
               </div>
             </div>
           </div>
