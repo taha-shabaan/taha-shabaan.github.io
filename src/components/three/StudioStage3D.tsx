@@ -1,16 +1,14 @@
 'use client';
 
-import { Component, MutableRefObject, ReactNode, useEffect, useRef, useState } from 'react';
+import { Component, ReactNode, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import { Hand, Lock, Pause, Play, RefreshCw, RotateCcw, Zap } from 'lucide-react';
 import {
-  AuditEventSpec,
   Locale,
   STAGE_METADATA,
   STAGE_SIMULATIONS,
-  StageNodeCallout,
   STUDIO_COPY,
   SystemId,
 } from '@/data/portfolioData';
@@ -228,37 +226,6 @@ function ResponsiveStageControls({
   );
 }
 
-function CalloutProjector({
-  callouts,
-  elRefs,
-}: {
-  callouts: StageNodeCallout[];
-  elRefs: MutableRefObject<(HTMLDivElement | null)[]>;
-}) {
-  const { camera, size } = useThree();
-  const vec = useRef(new THREE.Vector3());
-
-  useFrame(() => {
-    for (let i = 0; i < callouts.length; i++) {
-      const el = elRefs.current[i];
-      if (!el) continue;
-      const [x, y, z] = callouts[i].position;
-      vec.current.set(x, y + 0.12, z).project(camera);
-      const visible = vec.current.z < 1;
-      if (!visible) {
-        el.style.opacity = '0';
-        continue;
-      }
-      const px = (vec.current.x * 0.5 + 0.5) * size.width;
-      const py = (-vec.current.y * 0.5 + 0.5) * size.height;
-      el.style.opacity = '1';
-      el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%)`;
-    }
-  });
-
-  return null;
-}
-
 const QUICK_SWITCH_TARGETS: { id: StudioStageTarget; label: string }[] = [
   { id: 'namy', label: 'Namy' },
   { id: 'genzapp', label: 'GenZ' },
@@ -280,7 +247,6 @@ export function StudioStage3D({
   const [resetSignal, setResetSignal] = useState(0);
   const [pulseTrigger, setPulseTrigger] = useState(0);
   const [burstBanner, setBurstBanner] = useState<string | null>(null);
-  const [visibleAuditCount, setVisibleAuditCount] = useState(0);
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [contextLost, setContextLost] = useState(false);
   const [canvasKey, setCanvasKey] = useState(0);
@@ -289,9 +255,7 @@ export function StudioStage3D({
   const [touchOrbitUnlocked, setTouchOrbitUnlocked] = useState(false);
 
   const burstTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const auditTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const canvasCleanupRef = useRef<(() => void) | null>(null);
-  const calloutElsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   const isSystem = activeTarget !== 'hero' && activeTarget !== 'skills';
   const activeSim = isSystem ? STAGE_SIMULATIONS[activeTarget] : null;
@@ -324,8 +288,6 @@ export function StudioStage3D({
       compactMq.removeEventListener('change', onCompact);
       touchMq.removeEventListener('change', onTouch);
       if (burstTimeoutRef.current) clearTimeout(burstTimeoutRef.current);
-      auditTimersRef.current.forEach((id) => clearTimeout(id));
-      auditTimersRef.current = [];
       canvasCleanupRef.current?.();
     };
   }, []);
@@ -333,13 +295,10 @@ export function StudioStage3D({
   useEffect(() => {
     setPhaseIdx(0);
     setBurstBanner(null);
-    setVisibleAuditCount(0);
     if (burstTimeoutRef.current) {
       clearTimeout(burstTimeoutRef.current);
       burstTimeoutRef.current = null;
     }
-    auditTimersRef.current.forEach((id) => clearTimeout(id));
-    auditTimersRef.current = [];
   }, [activeTarget]);
 
   useEffect(() => {
@@ -357,38 +316,10 @@ export function StudioStage3D({
     const message = activeSim.burstMessage[locale];
     setBurstBanner(message);
     if (burstTimeoutRef.current) clearTimeout(burstTimeoutRef.current);
-    auditTimersRef.current.forEach((id) => clearTimeout(id));
-    auditTimersRef.current = [];
-
-    if (prefersReducedMotion) {
-      setVisibleAuditCount(activeSim.auditEvents.length);
-    } else {
-      setVisibleAuditCount(1);
-      activeSim.auditEvents.slice(1).forEach((_, idx) => {
-        const timer = setTimeout(() => {
-          setVisibleAuditCount(idx + 2);
-        }, (idx + 1) * 320);
-        auditTimersRef.current.push(timer);
-      });
-    }
-
     burstTimeoutRef.current = setTimeout(() => {
       setBurstBanner((curr) => (curr === message ? null : curr));
       burstTimeoutRef.current = null;
-    }, 5200);
-  };
-
-  const auditLevelTone = (level: AuditEventSpec['level']) => {
-    switch (level) {
-      case 'ok':
-        return 'text-emerald-300';
-      case 'warn':
-        return 'text-amber-300';
-      case 'guard':
-        return 'text-rose-300';
-      default:
-        return 'text-sky-300';
-    }
+    }, 3400);
   };
 
   const handleRetry3D = () => {
@@ -469,10 +400,6 @@ export function StudioStage3D({
                 )}
               </group>
 
-              {!isCompact && activeMeta && (
-                <CalloutProjector callouts={activeMeta.nodeCallouts} elRefs={calloutElsRef} />
-              )}
-
               <ResponsiveStageControls
                 activeTarget={activeTarget}
                 paused={paused}
@@ -481,29 +408,6 @@ export function StudioStage3D({
               />
             </Canvas>
           </CanvasErrorBoundary>
-        )}
-
-        {/* React-19 Safe 2D-Projected Floating 3D Architecture Node Callouts (Tablet/Desktop) */}
-        {!contextLost && !isCompact && activeMeta && (
-          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            {activeMeta.nodeCallouts.map((callout, idx) => (
-              <div
-                key={`${activeTarget}-${callout.label.en}`}
-                ref={(el) => {
-                  calloutElsRef.current[idx] = el;
-                }}
-                dir={isAr ? 'rtl' : 'ltr'}
-                style={{ opacity: 0, willChange: 'transform' }}
-                className="absolute left-0 top-0 inline-flex select-none items-center gap-1.5 whitespace-nowrap rounded-md border border-white/15 bg-[#111319]/92 px-2 py-1 font-mono text-xs text-zinc-100 backdrop-blur-sm"
-              >
-                <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: callout.color }}
-                />
-                <span>{t(callout.label)}</span>
-              </div>
-            ))}
-          </div>
         )}
 
         {/* Top Stage HUD: constrained width prevents overflow on narrow viewports */}
@@ -662,33 +566,6 @@ export function StudioStage3D({
                 <span>{activeSim.triggerLabel[locale]}</span>
               </button>
             </div>
-
-            {/* Live Transaction / Event Audit Log (streams when simulation fires) */}
-            {visibleAuditCount > 0 && (
-              <div
-                role="log"
-                aria-live="polite"
-                aria-label={isAr ? 'سجل أحداث المحاكاة' : 'Simulation transaction audit log'}
-                className="mt-3 space-y-1.5 border-t border-white/10 pt-2.5 font-mono text-xs"
-              >
-                {activeSim.auditEvents.slice(0, visibleAuditCount).map((ev) => (
-                  <div
-                    key={ev.code}
-                    className="panel-enter flex items-baseline justify-between gap-2 text-zinc-200"
-                  >
-                    <div className="flex min-w-0 items-baseline gap-2">
-                      <span dir="ltr" className={`shrink-0 font-semibold ${auditLevelTone(ev.level)}`}>
-                        [{ev.code}]
-                      </span>
-                      <span className="truncate text-zinc-300">{t(ev.message)}</span>
-                    </div>
-                    <span dir="ltr" className="shrink-0 tabular-nums text-zinc-400">
-                      {ev.latency}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
         )}
 
