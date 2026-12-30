@@ -41,7 +41,7 @@ export function VideoCvModal({ open, onClose, locale }: VideoCvModalProps) {
             </span>
             <div>
               <div className="font-display text-sm font-semibold text-zinc-100">
-                {locale === 'ar' ? 'طه شعبان — الفيديو التعريفي (2:34)' : 'Taha Shabaan — Video CV (2:34)'}
+                {locale === 'ar' ? 'طه شعبان — الفيديو التعريفي (2:47)' : 'Taha Shabaan — Video CV (2:47)'}
               </div>
               <div className="font-mono text-[11px] text-zinc-400">
                 AI Software Engineer · Go · Node.js · TypeScript · PostgreSQL · Python
