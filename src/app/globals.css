@@ -11,11 +11,14 @@
     --ink-secondary: #a1a1aa;
   }
 
+  html, body {
+    overflow-x: clip;
+  }
+
   body {
     font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
-    overflow-x: hidden;
   }
 
   .font-display {
