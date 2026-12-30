@@ -20,7 +20,6 @@ import {
   Menu,
   MessageCircle,
   Phone,
-  Play,
   ShieldCheck,
   Terminal,
   User,
@@ -45,6 +44,7 @@ import type { StudioStageTarget } from '@/components/three/StudioStage3D';
 import { VideoCvModal } from '@/components/VideoCvModal';
 import { FloatingWhatsAppButton } from '@/components/FloatingWhatsAppButton';
 import { SpotlightCard } from '@/components/SpotlightCard';
+import { HeroMediaCard } from '@/components/HeroMediaCard';
 
 type SectionAnchor = 'intro' | 'experience' | 'projects' | 'blueprint' | 'skills';
 type ProjectTab = 'impact' | 'code';
@@ -318,9 +318,12 @@ export function PortfolioExperience() {
         />
 
         <div className="relative mx-auto max-w-[1540px] px-4 py-8 sm:px-8 sm:py-12 lg:px-10 lg:py-16">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            {/* Hero Left (7 cols) */}
-            <div className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-7">
+          {/* Single-DOM Responsive Hero Grid:
+              - Mobile/iPad (<1024px): Headline -> Portrait/Inline Video -> About Me + CTAs
+              - Laptop/PC (>=1024px): 50/50 split (6 cols text left, 6 cols Portrait/Inline Video centered right) */}
+          <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-6">
+            {/* 1. Headline & Status */}
+            <div className="min-w-0 space-y-4 sm:space-y-5 lg:col-span-6 lg:col-start-1 lg:row-start-1">
               <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-[#111319]/90 px-3 py-1.5 text-[11px] text-zinc-300 shadow-sm sm:px-3.5 sm:text-xs">
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
@@ -342,8 +345,15 @@ export function PortfolioExperience() {
                   {STUDIO_COPY.badge.en}
                 </div>
               </div>
+            </div>
 
-              {/* Verbatim About Me Card */}
+            {/* 2. Portrait & Inline Play-in-Place Video CV Card (Right under Headline on Mobile, 6-col Right Showcase on Desktop) */}
+            <div className="min-w-0 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-center">
+              <HeroMediaCard locale={locale} onExpandTheater={() => setVideoOpen(true)} />
+            </div>
+
+            {/* 3. Verbatim About Me Card + Action Buttons */}
+            <div className="min-w-0 space-y-5 sm:space-y-6 lg:col-span-6 lg:col-start-1 lg:row-start-2">
               <SpotlightCard className="eng-card eng-card-active rounded-2xl p-4 sm:p-6">
                 <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-sky-400">
                   <User className="h-3.5 w-3.5" />
@@ -354,7 +364,6 @@ export function PortfolioExperience() {
                 </p>
               </SpotlightCard>
 
-              {/* Touch-Friendly Action Buttons (>=44px tap height) */}
               <div className="flex flex-wrap items-center gap-2.5 pt-1 sm:gap-3">
                 <a
                   href="/Taha_Shabaan_Software_Engineer.pdf"
@@ -401,61 +410,6 @@ export function PortfolioExperience() {
                   <Linkedin className="h-3.5 w-3.5" /> LinkedIn
                 </a>
               </div>
-            </div>
-
-            {/* Hero Right (5 cols): Portrait + Face-Safe Video CV CTA */}
-            <div className="min-w-0 lg:col-span-5">
-              <SpotlightCard className="eng-card eng-card-lift group overflow-hidden rounded-2xl p-2 sm:p-2.5">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-zinc-950">
-                  <img
-                    src="/media/taha-portrait.jpg"
-                    alt={isAr ? 'صورة طه شعبان' : 'Taha Shabaan — AI Software Engineer'}
-                    className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]"
-                  />
-                  {/* Gradient & overlaid CTA only on >=sm so small phone screens never cover Taha's face */}
-                  <div className="hidden bg-gradient-to-t from-[#09090B]/95 via-[#09090B]/20 to-transparent sm:absolute sm:inset-0 sm:block" />
-
-                  <div className="hidden sm:absolute sm:inset-x-5 sm:bottom-4 sm:flex sm:flex-wrap sm:items-end sm:justify-between sm:gap-3">
-                    <div>
-                      <div className="font-mono text-[10px] uppercase tracking-widest text-zinc-400">
-                        {t(STUDIO_COPY.portraitCaption)}
-                      </div>
-                      <div className="mt-0.5 font-display text-lg font-semibold text-white">
-                        {t(STUDIO_COPY.name)}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setVideoOpen(true)}
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-zinc-950 shadow-xl transition hover:bg-zinc-200"
-                    >
-                      <Play className="h-3.5 w-3.5 fill-zinc-950" />
-                      {t(STUDIO_COPY.watchVideoCta)}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Clean below-image Video CV Bar on Small Phones (<640px) */}
-                <div className="flex flex-wrap items-center justify-between gap-3 px-2.5 pb-1.5 pt-3 sm:hidden">
-                  <div>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">
-                      {t(STUDIO_COPY.portraitCaption)}
-                    </div>
-                    <div className="font-display text-base font-semibold text-white">
-                      {t(STUDIO_COPY.name)}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setVideoOpen(true)}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-zinc-950 shadow-md transition hover:bg-zinc-200"
-                  >
-                    <Play className="h-3.5 w-3.5 fill-zinc-950" />
-                    {t(STUDIO_COPY.watchVideoCta)}
-                  </button>
-                </div>
-              </SpotlightCard>
             </div>
           </div>
 
