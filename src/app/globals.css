@@ -5,112 +5,117 @@
     --bg-canvas: #09090b;
     --bg-surface: #111319;
     --bg-surface-hover: #151923;
-    --border-hairline: rgba(255, 255, 255, 0.08);
-    --border-active: rgba(56, 189, 248, 0.4);
+    --border-hairline: rgba(255, 255, 255, 0.09);
+    --border-active: rgba(56, 189, 248, 0.45);
     --ink-primary: #f4f4f5;
     --ink-secondary: #a1a1aa;
   }
 
-  html, body {
+  html,
+  body {
     overflow-x: clip;
   }
 
   body {
-    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans-latin), system-ui, -apple-system, sans-serif;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
+    caret-color: #38bdf8;
+    text-underline-offset: 3px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
   }
 
   .font-display {
-    font-family: var(--font-jakarta), system-ui, sans-serif;
-    letter-spacing: -0.028em;
+    font-family: var(--font-sans-latin), system-ui, sans-serif;
+    letter-spacing: -0.022em;
   }
 
   .font-arabic {
-    font-family: var(--font-arabic-ibm), var(--font-jakarta), system-ui, sans-serif;
+    font-family: var(--font-arabic-ibm), var(--font-sans-latin), system-ui, sans-serif;
     letter-spacing: 0;
   }
 
-  code, pre, .font-mono {
+  code,
+  pre,
+  .font-mono {
     font-family: var(--font-jetbrains), ui-monospace, monospace;
   }
 }
 
-.hero-dot-grid {
-  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 85% 70% at 30% 15%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 30% 15%, #000 35%, transparent 100%);
-}
-
+/* Single-declared elevation: crisp hairline border on calm matte slate */
 .eng-card {
   position: relative;
-  background: linear-gradient(180deg, rgba(22, 26, 36, 0.85) 0%, rgba(15, 17, 23, 0.96) 100%);
+  background-color: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  box-shadow:
-    0 12px 32px -18px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
-}
-
-.eng-card::before {
-  content: '';
-  position: absolute;
-  inset-inline: 18%;
-  top: -1px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-  pointer-events: none;
-  opacity: 0.7;
-  transition: opacity 220ms ease, background 220ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease;
 }
 
 .eng-card:hover {
   border-color: rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 18px 40px -20px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09);
-}
-
-.eng-card-lift:hover {
-  transform: translateY(-2px);
 }
 
 .eng-card-active {
-  background: linear-gradient(180deg, rgba(24, 30, 44, 0.92) 0%, rgba(15, 18, 26, 0.98) 100%);
-  border-color: rgba(56, 189, 248, 0.36);
-  box-shadow:
-    0 20px 44px -22px rgba(0, 0, 0, 0.92),
-    0 0 0 1px rgba(59, 130, 246, 0.12),
-    inset 0 1px 0 rgba(125, 211, 252, 0.18);
+  background-color: #131722;
+  border-color: var(--border-active);
 }
 
-.eng-card-active::before {
-  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), transparent);
-  opacity: 1;
+/* Tactile state-change entrance for Impact/Code tab panels & Blueprint switches */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.spotlight-card {
-  position: relative;
-  overflow: hidden;
+.panel-enter {
+  animation: panelEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.spotlight-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+/* Progressive scroll-driven reading progress hairline (CSS-only, zero JS overhead) */
+@keyframes scrollProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress-bar {
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
   opacity: 0;
-  transition: opacity 250ms ease;
-  background: radial-gradient(
-    260px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(56, 189, 248, 0.11),
-    transparent 70%
-  );
 }
 
-.spotlight-card:hover::after {
-  opacity: 1;
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    opacity: 1;
+    animation: scrollProgress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-progress-bar {
+    display: none;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -123,10 +128,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(161, 161, 170, 0.25);
+  background: rgba(161, 161, 170, 0.28);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.55);
 }

@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Sans_Arabic, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-const plusJakarta = Plus_Jakarta_Sans({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-jakarta',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans-latin',
   display: 'swap',
 });
 
@@ -34,13 +34,14 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Taha Shabaan — AI Software Engineer | Go, React, PostgreSQL, LangChain, LangGraph & RAG',
+  title: 'Taha Shabaan — Backend & AI Systems Engineer | Go, React, PostgreSQL, LangChain, LangGraph & RAG',
   description:
     'Software engineer who builds the parts of a product where mistakes cost money: payments, inventory, accounting, and bookings. Shipped ERP modules in Go, added payments and shipping to a live marketplace, cut critical PostgreSQL query latency by up to 65%, and builds AI agents & RAG workflows in Python.',
   keywords: [
     'Taha Shabaan',
-    'AI Software Engineer',
     'Backend Engineer',
+    'AI Systems Engineer',
+    'AI Software Engineer',
     'Go',
     'Node.js',
     'TypeScript',
@@ -59,22 +60,22 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: SITE_URL,
-    siteName: 'Taha Shabaan — AI Software Engineer',
-    title: 'Taha Shabaan — AI Software Engineer',
+    siteName: 'Taha Shabaan — Backend & AI Systems Engineer',
+    title: 'Taha Shabaan — Backend & AI Systems Engineer',
     description:
-      'Turning requirements into reliable production systems where mistakes cost money — Go ERP monoliths, PostgreSQL tuning (-65% latency), unified payments & shipping, and Python LangGraph RAG.',
+      'Turning requirements into reliable production systems where mistakes cost money — Go ERP monoliths, PostgreSQL tuning (-65% latency), unified payments & shipping, and Python LangChain/LangGraph RAG.',
     images: [
       {
         url: '/media/taha-portrait.jpg',
         width: 1200,
         height: 675,
-        alt: 'Taha Shabaan — AI Software Engineer',
+        alt: 'Taha Shabaan — Backend & AI Systems Engineer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Taha Shabaan — AI Software Engineer',
+    title: 'Taha Shabaan — Backend & AI Systems Engineer',
     description:
       'Go · Node.js · TypeScript · React · PostgreSQL · Python · LangChain · LangGraph & RAG. Interactive 3D Engineering Portfolio.',
     images: ['/media/taha-portrait.jpg'],
@@ -93,9 +94,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${plusJakarta.variable} ${ibmArabic.variable} ${jetbrainsMono.variable}`}
+      dir="ltr"
+      className={`dark ${ibmPlexSans.variable} ${ibmArabic.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#09090B] text-zinc-100 antialiased selection:bg-blue-500/25 selection:text-sky-200">
+      <body className="bg-[#09090B] text-zinc-100 antialiased selection:bg-sky-500/25 selection:text-sky-100">
         {children}
       </body>
     </html>

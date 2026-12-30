@@ -26,15 +26,14 @@ export interface ShowcaseProject {
   category: LocalizedText;
   period: LocalizedText;
   imagePath: string;
-  externalUrl?: string;
-  linkLabel?: LocalizedText;
+  externalUrl: string;
+  linkLabel: LocalizedText;
   headlineMetric: LocalizedText;
-  metricSub: LocalizedText;
   description: LocalizedText;
   highlights: { en: string[]; ar: string[] };
   stack: string[];
   codeSnippet: {
-    label: string;
+    label: LocalizedText;
     language: string;
     code: string;
   };
@@ -53,63 +52,134 @@ export interface BlueprintScenario {
   provenProjects: {
     systemId: SystemId;
     scrollTargetKey: string;
-    name: string;
+    name: LocalizedText;
     proof: LocalizedText;
   }[];
   recommendedStack: string[];
+}
+
+export interface BlueprintMatchResult {
+  scenario: BlueprintScenario;
+  matchedKeywords: string[];
+  isFallback: boolean;
+}
+
+export interface AuditEventSpec {
+  level: 'info' | 'ok' | 'warn' | 'guard';
+  code: string;
+  message: LocalizedText;
+  latency: string;
 }
 
 export interface StageSimulationSpec {
   triggerLabel: LocalizedText;
   burstMessage: LocalizedText;
   phases: LocalizedText[];
+  auditEvents: AuditEventSpec[];
+}
+
+export interface StageNodeCallout {
+  position: [number, number, number];
+  color: string;
+  label: LocalizedText;
+}
+
+export interface StageMetadataEntry {
+  code: string;
+  name: LocalizedText;
+  sub: LocalizedText;
+  legend: { color: string; label: LocalizedText }[];
+  nodeCallouts: StageNodeCallout[];
 }
 
 export const PROFILE = {
   name: 'Taha Shabaan',
   email: 'tahashabaan48@gmail.com',
   phone: '+20 114 784 6428',
+  phoneHref: 'tel:+201147846428',
   github: 'https://github.com/taha-shabaan',
   linkedin: 'https://linkedin.com/in/taha-shabaan',
 };
 
-export const WHATSAPP_URL = 'https://wa.me/201147846428?s=t';
+export const WHATSAPP_URLS: Record<Locale, string> = {
+  en: 'https://wa.me/201147846428?text=Hi%20Taha%2C%20I%20saw%20your%20portfolio%20at%20taha-shabaan.online%20and%20would%20like%20to%20connect.',
+  ar: 'https://wa.me/201147846428?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B7%D9%87%D8%8C%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20taha-shabaan.online%20%D9%88%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83.',
+};
 
-export const HERO_STACK_PILLS: { label: string; highlight?: boolean }[] = [
-  { label: 'Go' },
-  { label: 'Node.js' },
-  { label: 'TypeScript' },
-  { label: 'React', highlight: true },
-  { label: 'PostgreSQL' },
-  { label: 'Python' },
-  { label: 'LangChain', highlight: true },
-  { label: 'LangGraph', highlight: true },
-  { label: 'RAG', highlight: true },
+export const HERO_STACK_ITEMS = [
+  'Go',
+  'Node.js',
+  'TypeScript',
+  'React',
+  'PostgreSQL',
+  'Python',
+  'LangChain',
+  'LangGraph',
+  'RAG',
+] as const;
+
+export const VIDEO_TRANSCRIPT_CHAPTERS: {
+  time: string;
+  heading: LocalizedText;
+  text: LocalizedText;
+}[] = [
+  {
+    time: '0:00 – 0:40',
+    heading: { en: 'Requirements to Technical Specs', ar: 'من فهم العمل إلى المتطلبات التقنية' },
+    text: {
+      en: 'CS graduate focused on end-to-end engineering: translating business goals and domain logic into explicit technical specifications before writing code.',
+      ar: 'خريج علوم الحاسب، أبدأ دائماً بفهم احتياجات العمل وتحليل المشكلة وتحويلها إلى متطلبات تقنية واضحة قبل كتابة الكود.',
+    },
+  },
+  {
+    time: '0:40 – 1:18',
+    heading: { en: 'Backend, ERP & Commerce Systems', ar: 'الباك-إند وأنظمة ERP والتجارة' },
+    text: {
+      en: 'Designing maintainable architectures, APIs, and databases with focus on security, performance, and scale across ERP, warehouse, and e-commerce platforms.',
+      ar: 'تصميم معماريات وقواعد بيانات وAPIs تركز على الأمان والأداء وقابلية التوسع عبر أنظمة ERP والمخازن ومنصات التجارة الإلكترونية.',
+    },
+  },
+  {
+    time: '1:18 – 2:04',
+    heading: { en: 'Full-Stack, LangGraph Agents & Ops', ar: 'Full-Stack ووكلاء LangGraph والمراقبة' },
+    text: {
+      en: 'Bridging frontend UI/UX with backend services, building LangChain/LangGraph AI agents wired to APIs and databases, monitoring production logs, and optimizing token usage.',
+      ar: 'الربط السلس بين الواجهات والباك-إند، وبناء وكلاء AI باستخدام LangChain وLangGraph، مع مراقبة الأنظمة بعد النشر وتحسين استهلاك التوكينز.',
+    },
+  },
+  {
+    time: '2:04 – 2:47',
+    heading: { en: 'Core Stack & Availability', ar: 'التقنيات الأساسية والتواصل' },
+    text: {
+      en: 'Core stack: Go, Node.js, TypeScript, Python, PostgreSQL, Redis, and Docker. Open to Software Engineering and AI Engineering roles via WhatsApp or LinkedIn.',
+      ar: 'التقنيات الأساسية: Go وNode.js وTypeScript وPython وPostgreSQL وRedis وDocker. متاح لفرص Software وAI Engineering عبر واتساب ولينكدإن.',
+    },
+  },
 ];
 
 export const STUDIO_COPY = {
-  statusPill: {
-    en: 'Building ERP Systems @ Namy · Available for Remote Engineering',
-    ar: 'أطوّر أنظمة ERP في Namy · متاح للعمل عن بُعد',
+  skipToContent: {
+    en: 'Skip to main content',
+    ar: 'الانتقال إلى المحتوى الرئيسي',
   },
-  badge: {
-    en: 'Go · Node.js · TypeScript · React · PostgreSQL · Python · LangChain · LangGraph · RAG',
-    ar: 'Go · Node.js · TypeScript · React · PostgreSQL · Python · LangChain · LangGraph · RAG',
+  statusPill: {
+    en: 'ERP Engineer @ Namy · Open to Remote',
+    ar: 'مهندس ERP في Namy · متاح للعمل عن بُعد',
   },
   name: {
     en: 'Taha Shabaan',
     ar: 'طه شعبان',
   },
   heroHeadlineMain: {
-    en: 'AI Software Engineer',
-    ar: 'مهندس برمجيات وذكاء اصطناعي',
+    en: 'Backend & AI Systems Engineer',
+    ar: 'مهندس أنظمة خلفية وذكاء اصطناعي',
   },
   heroHeadlineSub: {
-    en: 'Requirements to reliable production systems & AI.',
-    ar: 'من المتطلبات إلى أنظمة إنتاجية موثوقة وذكاء اصطناعي.',
+    en: 'Turning business requirements into reliable production systems and applied AI workflows.',
+    ar: 'تحويل متطلبات الأعمال إلى أنظمة إنتاجية موثوقة ومسارات ذكاء اصطناعي عملية.',
   },
   aboutMeLabel: {
-    en: 'ABOUT ME',
+    en: 'About',
     ar: 'نبذة عني',
   },
   aboutMeVerbatim: {
@@ -124,9 +194,13 @@ export const STUDIO_COPY = {
     en: 'Download CV (PDF)',
     ar: 'تحميل السيرة الذاتية (PDF)',
   },
-  blueprintCta: {
-    en: 'Architecture Blueprint',
-    ar: 'مولّد المعمارية التفاعلي',
+  cvMeta: {
+    en: 'PDF · 1 page · Updated 2026',
+    ar: 'PDF · صفحة واحدة · محدّث 2026',
+  },
+  availabilityNote: {
+    en: 'Cairo (UTC+2) · Replies within 24h',
+    ar: 'القاهرة (UTC+2) · الرد خلال 24 ساعة',
   },
   portraitCaption: {
     en: 'Video Introduction · Egypt · Remote',
@@ -135,48 +209,44 @@ export const STUDIO_COPY = {
   navChapters: {
     intro: { en: 'About', ar: 'نبذة' },
     experience: { en: 'Experience', ar: 'الخبرات' },
-    projects: { en: 'Projects', ar: 'المشاريع' },
+    projects: { en: 'Systems', ar: 'الأنظمة' },
     blueprint: { en: 'Blueprint', ar: 'المعمارية' },
-    skills: { en: 'Skills', ar: 'المهارات' },
+    skills: { en: 'Stack', ar: 'المهارات' },
   },
   kpis: [
     {
       value: '180+',
-      label: { en: 'Go REST Endpoints (8 DDD Modules)', ar: 'نقطة API بلغة Go (8 وحدات DDD)' },
+      label: { en: 'Go REST endpoints across 8 DDD modules', ar: 'نقطة API بلغة Go عبر 8 وحدات DDD' },
     },
     {
       value: '-65%',
-      label: { en: 'Critical PostgreSQL Latency', ar: 'تقليل زمن استعلامات PostgreSQL' },
+      label: { en: 'Critical PostgreSQL query latency', ar: 'تقليل زمن استعلامات PostgreSQL الحرجة' },
     },
     {
       value: '0',
-      label: { en: 'Double-Bookings (GIST Lock)', ar: 'حجوزات متداخلة (قيود GIST)' },
+      label: { en: 'Double-bookings under GIST locking', ar: 'حجوزات متداخلة مع قيود GIST' },
     },
     {
       value: '-80%',
-      label: { en: 'SKU Onboarding (1,000+ SKUs)', ar: 'توفير وقت إدخال (+1,000 منتج)' },
+      label: { en: 'SKU onboarding across 1,000+ items', ar: 'توفير وقت إدخال أكثر من 1,000 منتج' },
     },
   ],
   sectionHeaders: {
-    experienceEyebrow: { en: '01 · EXPERIENCE', ar: '01 · الخبرات العملية' },
-    experienceTitle: { en: 'Companies & Engineering Roles', ar: 'الشركات والأدوار الهندسية' },
+    experienceTitle: { en: 'Engineering Experience', ar: 'الخبرات الهندسية' },
     experienceSub: {
-      en: 'Production backend, full-stack, payment, and AI systems delivered across full-time roles, freelance clients, and healthcare platforms.',
-      ar: 'الأنظمة الإنتاجية والمدفوعات والذكاء الاصطناعي التي قمت ببنائها عبر الوظائف بدوام كامل والعمل الحر والمنصات الصحية.',
+      en: 'Roles spanning multi-tenant Go ERPs, low-latency financial APIs, live commerce integrations, and agentic healthcare systems.',
+      ar: 'أدوار هندسية تشمل أنظمة ERP بلغة Go، واجهات مالية منخفضة الكمون، منصات تجارة حية، وأنظمة صحية مدعومة بالذكاء الاصطناعي.',
     },
-    projectsEyebrow: { en: '02 · SELECTED PRODUCTION SYSTEMS', ar: '02 · أبرز الأنظمة الإنتاجية' },
-    projectsTitle: { en: 'Flagship Commerce & ERP Platforms', ar: 'منصات التجارة والـ ERP الرئيسية' },
+    projectsTitle: { en: 'Selected Production Systems', ar: 'أبرز الأنظمة الإنتاجية' },
     projectsSub: {
-      en: 'Three flagship commerce & ERP platforms I engineered — click any card header to open namy.store, genzapp.com, or leopardegy.net, and toggle Impact / Code tabs.',
-      ar: 'ثلاث منصات تجارة وERP إنتاجية قمت بهندستها — اضغط على صورة أي مشروع لفتح namy.store أو genzapp.com أو leopardegy.net، وبدّل بين تبويب الإنجازات والكود.',
+      en: 'Three live commerce and ERP platforms — inspect their architecture in 3D, switch to real production code, or open the live domains.',
+      ar: 'ثلاث منصات تجارة وERP تعمل في الإنتاج — استعرض معماريتها في المشهد ثلاثي الأبعاد، تصفّح الكود الإنتاجي، أو افتح الروابط الحية.',
     },
-    blueprintEyebrow: { en: '03 · REQUIREMENTS → PRODUCTION', ar: '03 · من المتطلبات إلى نظام إنتاجي' },
-    blueprintTitle: { en: 'Interactive Architecture Blueprint', ar: 'مختبر تحويل المتطلبات إلى معمارية' },
+    blueprintTitle: { en: 'Requirements to Production Blueprint', ar: 'تحويل المتطلبات إلى معمارية إنتاجية' },
     blueprintSub: {
-      en: 'Pick a real-world business requirement or enter keywords to map bounded contexts, database concurrency, and AI/RAG architecture — synced live with the 3D stage.',
-      ar: 'اختر سيناريو عمل أو اكتب متطلبات مشروعك لاستعراض تقسيم الوحدات، واستراتيجية قواعد البيانات والتزامن، وتكامل الذكاء الاصطناعي وRAG متزامناً مع العرض ثلاثي الأبعاد.',
+      en: 'Choose a production pattern or enter keywords from your requirements to map services, concurrency locks, and AI/RAG integration.',
+      ar: 'اختر نمطاً إنتاجياً أو أدخل كلمات مفتاحية من متطلبات مشروعك لاستعراض تقسيم الخدمات وتزامن قواعد البيانات وتكامل الذكاء الاصطناعي وRAG.',
     },
-    skillsEyebrow: { en: '04 · SKILLS, EDUCATION & CONTACT', ar: '04 · المهارات والتعليم والتواصل' },
     skillsTitle: { en: 'Technical Stack & Credentials', ar: 'المهارات التقنية والشهادات' },
   },
   educationItems: [
@@ -196,12 +266,62 @@ export const STUDIO_COPY = {
     },
   ],
   contactBannerTitle: {
-    en: 'Ready to turn complex requirements into a reliable production system?',
-    ar: 'جاهز لتحويل متطلبات مشروعك إلى نظام إنتاجي مستقر ومتكامل مع الذكاء الاصطناعي؟',
+    en: 'Need an engineer for payments, inventory, PostgreSQL, or applied AI?',
+    ar: 'تحتاج مهندساً لبناء المدفوعات والمخزون وPostgreSQL أو حلول الذكاء الاصطناعي؟',
   },
   contactBtn: {
     en: 'Email Taha',
     ar: 'مراسلة طه',
+  },
+  stageUi: {
+    ariaLabel: { en: 'Interactive 3D Engineering Simulator', ar: 'محاكي المعمارية الهندسية ثلاثي الأبعاد' },
+    initializing: { en: 'Initializing 3D Architecture View…', ar: 'جاري تهيئة العرض ثلاثي الأبعاد…' },
+    tapToLoadTitle: { en: 'Interactive 3D Architecture Simulator', ar: 'محاكي المعمارية ثلاثي الأبعاد' },
+    tapToLoadSub: {
+      en: 'Inspect live simulations of Namy ERP, GenZ S3 cutover, Leopard SKU pipeline, Refund API idempotency, and MedNet GIST + RAG.',
+      ar: 'استعرض محاكاة تفاعلية لنظام Namy، وترحيل GenZ، واستيراد Leopard، وحماية Refund API، وحجز MedNet مع RAG.',
+    },
+    tapToLoadBtn: { en: 'Load 3D Simulator', ar: 'تشغيل المحاكي ثلاثي الأبعاد' },
+    liveLabel: { en: '3D Simulation', ar: 'محاكاة ثلاثية الأبعاد' },
+    blueprintLabel: { en: 'Blueprint Sync', ar: 'مزامنة المعمارية' },
+    orbit: { en: 'Orbit', ar: 'تدوير' },
+    lock: { en: 'Lock', ar: 'قفل' },
+    play: { en: 'Play', ar: 'تشغيل' },
+    pause: { en: 'Pause', ar: 'إيقاف' },
+    reset: { en: 'Reset', ar: 'إعادة' },
+    dragHint: { en: 'Drag to orbit 360°', ar: 'اسحب للتدوير 360°' },
+    fallbackSub: { en: '2D Architecture Schematic Fallback', ar: 'مخطط معماري ثنائي الأبعاد (بديل WebGL)' },
+    retry3d: { en: 'Retry 3D View', ar: 'إعادة تشغيل العرض ثلاثي الأبعاد' },
+    inspectIn3d: { en: 'Inspect in 3D', ar: 'استعراض في 3D' },
+    activeIn3d: { en: 'Active in 3D', ar: 'معروض في 3D' },
+  },
+  copyUi: {
+    copy: { en: 'Copy', ar: 'نسخ' },
+    copied: { en: 'Copied', ar: 'تم النسخ' },
+    failed: { en: 'Copy failed — select manually', ar: 'تعذّر النسخ — حدّد النص يدوياً' },
+  },
+  blueprintUi: {
+    inputLabel: {
+      en: 'Describe your backend or AI requirement',
+      ar: 'اكتب متطلب النظام الخلفي أو الذكاء الاصطناعي',
+    },
+    placeholder: {
+      en: 'e.g. Go ERP, Medical RAG, Iyzico webhooks, Bosta',
+      ar: 'مثال: Go ERP، حجز طبي RAG، Iyzico، شحن Bosta',
+    },
+    submit: { en: 'Map Blueprint', ar: 'توليد المعمارية' },
+    emptyNotice: {
+      en: 'Enter a keyword (like Go, RAG, PostgreSQL, Paymob, or Bosta) or choose one of the 4 presets above.',
+      ar: 'أدخل كلمة مفتاحية (مثل Go أو RAG أو PostgreSQL أو Paymob أو Bosta) أو اختر أحد النماذج الأربعة أعلاه.',
+    },
+    fallbackNotice: {
+      en: 'No exact keyword match — showing closest ERP archetype. Try keywords: Go, RAG, PostgreSQL, Iyzico, Paymob, or Bosta.',
+      ar: 'لا يوجد تطابق حرفي للكلمات — يتم عرض أقرب نمط معماري (ERP). جرّب: Go أو RAG أو PostgreSQL أو Iyzico أو Paymob أو Bosta.',
+    },
+    matchedPrefix: {
+      en: 'Matched keywords:',
+      ar: 'الكلمات المطابقة:',
+    },
   },
 };
 
@@ -214,22 +334,20 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     period: { en: 'Mar 2026 – Present', ar: 'مارس 2026 – حتى الآن' },
     linkedSystemId: 'namy',
     summary: {
-      en: 'Multi-tenant ERP and commerce platform for small and medium-sized businesses in Egypt and MENA.',
-      ar: 'منصة ERP وتجارة إلكترونية متعددة المستأجرين للشركات الصغيرة والمتوسطة في مصر والشرق الأوسط.',
+      en: 'Core backend engineer on a multi-tenant Go ERP & commerce platform serving SMBs across Egypt and MENA.',
+      ar: 'مهندس أنظمة خلفية أساسي لمنصة ERP وتجارة إلكترونية متعددة المستأجرين في مصر والشرق الأوسط.',
     },
     deliverables: {
       en: [
-        'Developed 8 core modules of a Go modular monolith (DDD) with a 180+ endpoint REST API: catalog, inventory, purchasing, sales, accounting, CRM, taxation, and payments.',
-        'Connected stock to finance: purchase receipts feed inventory valuation, sales invoices link to accounting, and VAT is calculated on each order and invoice line.',
-        'Built warehouse stock, reservation, and transfer workflows, plus variant price history, with PostgreSQL migrations (Goose) and type-safe queries (sqlc, pgx).',
+        'Owned 8 Go DDD bounded contexts (180+ REST endpoints) with PostgreSQL migrations (Goose) and compile-time type-safe sqlc/pgx queries.',
+        'Reconciled warehouse operations with finance: purchase receipts drive valuation, and sales invoices post directly to accounting with line-level VAT.',
       ],
       ar: [
-        'تطوير 8 وحدات أساسية ضمن معمارية Go Modular Monolith (DDD) بواجهة REST تضم أكثر من 180 نقطة اتصال: الكتالوج، المخزون، المشتريات، المبيعات، المحاسبة، CRM، الضرائب، والمدفوعات.',
-        'ربط المخزون بالمالية: إيصالات الشراء تغذي تقييم المخزون، وفواتير المبيعات ترتبط بالقيود المحاسبية مع حساب ضريبة القيمة المضافة على كل بند.',
-        'بناء مسارات المخازن والحجز والتحويل وسجل أسعار المتغيرات باستخدام هجرات PostgreSQL (Goose) واستعلامات آمنة الأنواع (sqlc وpgx).',
+        'تطوير 8 وحدات Go DDD بأكثر من 180 نقطة REST مع هجرات Goose واستعلامات sqlc/pgx الآمنة الأنواع.',
+        'ربط حركة المخازن بالمالية: إيصالات الشراء تحدّث التقييم وفواتير المبيعات تُرحَّل مباشرة للمحاسبة مع حساب VAT لكل بند.',
       ],
     },
-    stack: ['Go', 'DDD', 'PostgreSQL', 'sqlc', 'pgx', 'Goose', 'REST APIs'],
+    stack: ['Go', 'DDD', 'PostgreSQL', 'sqlc', 'pgx', 'Goose'],
   },
   {
     id: 'exp-refund',
@@ -239,45 +357,45 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     period: { en: 'Apr 2025 – Jan 2026', ar: 'أبريل 2025 – يناير 2026' },
     linkedSystemId: 'refund',
     summary: {
-      en: 'Software house building high-reliability financial backend APIs and payment orchestration.',
-      ar: 'شركة برمجيات متخصصة في بناء واجهات خلفية مالية عالية الاعتمادية وأنظمة المدفوعات.',
+      en: 'High-reliability financial APIs, ledger reporting, and payment webhook orchestration.',
+      ar: 'واجهات خلفية مالية عالية الاعتمادية وتقارير محاسبية ومعالجة مدفوعات.',
     },
     deliverables: {
       en: [
-        'Cut critical API query latency by up to 65% on Node.js and PostgreSQL endpoints with EXPLAIN ANALYZE profiling, composite and partial indexes, and query rewrites.',
-        'Automated financial reports that roll up debits and credits across nested accounts, using recursive CTEs and window functions.',
-        'Prevented duplicate charges and lost payment events by integrating Iyzico with idempotent webhook handlers and exponential-backoff retries.',
+        'Cut critical Node.js & PostgreSQL query latency by up to 65% using EXPLAIN ANALYZE profiling, composite/partial indexes, and query rewrites.',
+        'Automated nested debit/credit financial rollups via PostgreSQL recursive CTEs and SQL window functions.',
+        'Integrated Iyzico with idempotent webhook handlers and exponential-backoff retries to stop duplicate charges and dropped payment events.',
       ],
       ar: [
-        'تقليل زمن استجابة استعلامات Node.js وPostgreSQL الحرجة بنسبة تصل إلى 65% عبر تحليل EXPLAIN ANALYZE والفهارس المركبة والجزئية وإعادة كتابة الاستعلامات.',
-        'أتمتة التقارير المالية لتجميع المدين والدائن عبر الحسابات الهرمية المتداخلة باستخدام Recursive CTEs ودوال النوافذ.',
-        'منع الخصم المكرر وفقدان أحداث الدفع عبر تكامل Iyzico مع معالجات Webhook محصّنة (Idempotent) وإعادة محاولة بـ Exponential Backoff.',
+        'تقليل زمن استجابة استعلامات Node.js وPostgreSQL الحرجة بنسبة تصل إلى 65% عبر EXPLAIN ANALYZE والفهارس المركبة والجزئية.',
+        'أتمتة تقارير تجميع المدين والدائن عبر الحسابات الهرمية باستخدام Recursive CTEs ودوال النوافذ.',
+        'دمج Iyzico بمعالجات Webhook محصّنة (Idempotent) وإعادة محاولة بـ Exponential Backoff لمنع الخصم المكرر.',
       ],
     },
-    stack: ['Node.js', 'PostgreSQL', 'EXPLAIN ANALYZE', 'Recursive CTEs', 'Window Functions', 'Iyzico'],
+    stack: ['Node.js', 'PostgreSQL', 'EXPLAIN ANALYZE', 'Recursive CTEs', 'Iyzico'],
   },
   {
     id: 'exp-freelance',
-    company: { en: 'Freelance Software Engineer (GenZ & Leopard)', ar: 'مهندس برمجيات مستقل (GenZ وLeopard)' },
-    role: { en: 'Backend, Full-Stack & Payments Engineer', ar: 'مهندس أنظمة خلفية وFull-Stack ومدفوعات' },
+    company: { en: 'Freelance Systems Engineering (GenZ & Leopard)', ar: 'هندسة أنظمة مستقلة (GenZ وLeopard)' },
+    role: { en: 'Backend, Full-Stack & Payments Engineer', ar: 'مهندس باك-إند وFull-Stack ومدفوعات' },
     employmentType: { en: 'Freelance · Remote', ar: 'عمل حر · عن بُعد' },
     period: { en: 'May 2023 – Present', ar: 'مايو 2023 – حتى الآن' },
     linkedSystemId: 'genzapp',
     summary: {
-      en: 'Backend, full-stack, shipping, and payment engineering for production SaaS and e-commerce clients.',
-      ar: 'بناء أنظمة الخلفية والـ Full-Stack والمدفوعات والشحن لمنصات SaaS والتجارة الإلكترونية الحية.',
+      en: 'Delivered production checkout rails, shipping webhooks, cloud storage cutovers, and bulk catalog pipelines for live commerce clients.',
+      ar: 'تسليم بوابات دفع موحدة وتكاملات شحن وترحيل تخزين سحابي ومسارات استيراد منتجات لمنصات تجارة حية.',
     },
     deliverables: {
       en: [
-        'GenZ (genzapp.com): Added Paymob and Kashier behind one shared payment interface, built Bosta shipping integration (pickups, quotes, shipments, webhook tracking), migrated Azure Blob → AWS S3 with zero broken links, and added WhatsApp notifications, moderation, and Cloudflare Turnstile.',
-        'Leopard (leopardegy.net): Cut manual product onboarding time by 80% across 1,000+ SKUs with CSV/Excel bulk import of nested variants, integrated Paymob (3+ methods), and built vendor management, financial analytics, and asset depreciation.',
+        'Delivered unified Paymob/Kashier payments, Bosta logistics tracking, and a verified zero-broken-link Azure Blob → AWS S3 cutover for GenZ.',
+        'Automated nested SKU ingestion (-80% onboarding time across 1,000+ SKUs), Paymob checkout, and asset depreciation for Leopard.',
       ],
       ar: [
-        'GenZ (genzapp.com): توحيد بوابتي Paymob وKashier خلف واجهة دفع مشتركة، بناء تكامل شحن Bosta الكامل، ترحيل الوسائط من Azure Blob إلى AWS S3 بدون روابط مكسورة، وإضافة إشعارات WhatsApp وحماية Cloudflare Turnstile.',
-        'Leopard (leopardegy.net): تقليص وقت إدخال المنتجات بنسبة 80% لأكثر من 1,000 منتج متفرع عبر استيراد CSV/Excel، وربط Paymob (+3 طرق دفع) مع إدارة الموردين والتحليلات المالية وإهلاك الأصول.',
+        'توحيد مدفوعات Paymob وKashier وربط شحن Bosta وترحيل Azure Blob → AWS S3 بلا روابط مكسورة لمنصة GenZ.',
+        'أتمتة استيراد المنتجات المتفرعة (توفير 80% عبر +1,000 منتج) وربط Paymob وإهلاك الأصول لمنصة Leopard.',
       ],
     },
-    stack: ['React', 'Next.js', 'NestJS', 'Node.js', 'PostgreSQL', 'MongoDB', 'Paymob', 'Kashier', 'Bosta', 'AWS S3'],
+    stack: ['React', 'Next.js', 'NestJS', 'PostgreSQL', 'MongoDB', 'AWS S3'],
   },
   {
     id: 'exp-mednet',
@@ -287,22 +405,22 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     period: { en: 'Feb 2026 – May 2026', ar: 'فبراير 2026 – مايو 2026' },
     linkedSystemId: 'mednet',
     summary: {
-      en: 'Healthcare platform connecting patients, clinics, hospitals, pharmacies, and labs using Go (Fiber, GORM), PostgreSQL, and Python AI.',
-      ar: 'منصة رعاية صحية تربط المرضى بالعيادات والمستشفيات والصيدليات والمعامل باستخدام Go (Fiber وGORM) وPostgreSQL وPython.',
+      en: 'Healthcare booking and clinical workflow platform in Go (Fiber, GORM), PostgreSQL, and Python AI.',
+      ar: 'منصة حجوزات وخدمات طبية تربط المرضى بالعيادات والمعامل باستخدام Go وPostgreSQL وPython.',
     },
     deliverables: {
       en: [
-        'Prevented double bookings under concurrent requests with PostgreSQL exclusion constraints (EXCLUDE USING GIST) and Go transactions.',
-        'Built nearby-provider search (PostGIS), prescriptions, diagnostic orders, role-based access (Casbin), and email OTP.',
-        'Built an agentic RAG assistant in Python that answers patients’ medical questions, using LangGraph, tool calling, Gemini, Qwen, and Pinecone.',
+        'Eliminated concurrent double bookings using PostgreSQL exclusion constraints (EXCLUDE USING GIST) inside Go transactions.',
+        'Built PostGIS nearby-provider search, prescriptions, diagnostic orders, Casbin RBAC, and email OTP authentication.',
+        'Built an agentic medical RAG assistant in Python with LangChain, LangGraph, tool calling, Pinecone retrieval, and Gemini/Qwen.',
       ],
       ar: [
-        'منع تضارب الحجوزات تحت الطلبات المتزامنة باستخدام قيود الاستبعاد في PostgreSQL (EXCLUDE USING GIST) ومعاملات Go.',
-        'بناء البحث عن أقرب مزودي الخدمة عبر PostGIS، والروشتات، وطلبات التحاليل، والتحكم بالصلاحيات (Casbin)، والتحقق عبر البريد الإلكتروني OTP.',
-        'تطوير مساعد طبي ذكي بـ Agentic RAG في Python للإجابة على أسئلة المرضى باستخدام LangGraph وTool Calling وGemini وQwen وPinecone.',
+        'منع تضارب الحجوزات المتزامنة عبر قيود PostgreSQL (EXCLUDE USING GIST) داخل معاملات Go.',
+        'بناء البحث الجغرافي عبر PostGIS والروشتات والتحاليل وصلاحيات Casbin والتحقق بـ Email OTP.',
+        'تطوير مساعد طبي بـ Agentic RAG في Python باستخدام LangChain وLangGraph وTool Calling وPinecone وGemini/Qwen.',
       ],
     },
-    stack: ['Go', 'Fiber', 'GORM', 'PostgreSQL', 'PostGIS', 'Casbin', 'Python', 'LangChain', 'LangGraph', 'RAG', 'Gemini', 'Qwen', 'Pinecone'],
+    stack: ['Go', 'PostgreSQL', 'PostGIS', 'Python', 'LangChain', 'LangGraph', 'RAG'],
   },
 ];
 
@@ -321,35 +439,41 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     externalUrl: 'https://namy.store',
     linkLabel: { en: 'namy.store', ar: 'namy.store' },
     headlineMetric: { en: '8 DDD Modules · 180+ Endpoints', ar: '8 وحدات DDD · +180 نقطة API' },
-    metricSub: {
-      en: 'Go · PostgreSQL · Goose · sqlc · pgx · Stock-to-Finance & VAT',
-      ar: 'Go · PostgreSQL · Goose · sqlc · pgx · ربط المخزون بالمحاسبة والضريبة',
-    },
     description: {
-      en: 'Developed 8 core modules of a Go DDD modular monolith (catalog, inventory, purchasing, sales, accounting, CRM, taxation, and payments) connecting warehouse stock directly to accounting journals and line-level VAT.',
-      ar: 'تطوير 8 وحدات أساسية ضمن معمارية Go DDD (الكتالوج، المخزون، المشتريات، المبيعات، المحاسبة، CRM، الضرائب، والمدفوعات) مع ربط مباشر لحركة المخازن بالتقييم المالي والقيود وضريبة القيمة المضافة.',
+      en: 'Go modular monolith separating catalog, inventory, purchasing, sales, accounting, CRM, taxation, and payments behind strict sqlc/pgx contracts so stock reservations and line-level VAT stay ledger-accurate.',
+      ar: 'معمارية Go Modular Monolith تفصل الكتالوج والمخزون والمشتريات والمبيعات والمحاسبة وCRM والضرائب والمدفوعات بعقود sqlc/pgx صارمة لضمان دقة حجز المخزون وضريبة القيمة المضافة.',
     },
     highlights: {
       en: [
-        '180+ endpoint REST API spanning 8 isolated Go bounded contexts.',
-        'Purchase receipts feed inventory valuation; sales invoices post directly to accounting with line-level VAT.',
-        'Warehouse stock, reservation, transfer workflows & variant price history via Goose, sqlc, and pgx.',
+        'Warehouse reservations, inter-branch transfers, and variant price history backed by Goose migrations.',
+        'Atomic Go transactions link every sales invoice directly to stock deduction, VAT calculation, and accounting journals.',
       ],
       ar: [
-        'واجهة REST بأكثر من 180 نقطة اتصال موزعة على 8 وحدات معزولة بلغة Go.',
-        'ربط إيصالات الشراء بتقييم المخزون وفواتير المبيعات بالمحاسبة وحساب ضريبة القيمة المضافة لكل بند.',
-        'مسارات المخازن والحجز والتحويل وسجل أسعار المتغيرات عبر Goose وsqlc وpgx.',
+        'مسارات حجز المخزون والتحويل بين المخازن وسجل أسعار المتغيرات مدعومة بهجرات Goose.',
+        'معاملات Go ذرية تربط كل فاتورة بيع بخصم المخزون وحساب الضريبة وترحيل القيد المحاسبي.',
       ],
     },
-    stack: ['Go', 'DDD', 'PostgreSQL', 'sqlc', 'pgx', 'Goose', 'REST APIs'],
+    stack: ['Go', 'DDD', 'PostgreSQL', 'sqlc', 'pgx', 'Goose'],
     codeSnippet: {
-      label: 'Go Modular Monolith — Stock-to-Finance Wiring',
+      label: {
+        en: 'Go + pgx/sqlc — Atomic Stock Reservation & VAT Invoice Posting',
+        ar: 'Go + pgx/sqlc — حجز المخزون وترحيل الفاتورة وضريبة VAT ذرياً',
+      },
       language: 'go',
-      code: `// 8 core DDD modules sharing typed sqlc/pgx contracts
-catalog.Register(router, queries)
-inventory.Register(router, queries, valuationLedger)
-purchasing.Register(router, queries, inventory.OnReceipt)
-sales.Register(router, queries, accounting.OnInvoice, vat.CalcLine)`,
+      code: `tx, err := pool.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.ReadCommitted})
+if err != nil { return err }
+defer tx.Rollback(ctx)
+
+q := db.New(tx)
+if err := q.ReserveWarehouseStock(ctx, db.ReserveStockParams{
+    TenantID: cmd.TenantID, VariantID: cmd.VariantID, Qty: cmd.Qty,
+}); err != nil { return err }
+
+vatCents := (cmd.SubtotalCents * cmd.VatBps) / 10_000
+if err := q.PostSalesJournal(ctx, db.PostJournalParams{
+    TenantID: cmd.TenantID, InvoiceID: cmd.InvoiceID, VatCents: vatCents,
+}); err != nil { return err }
+return tx.Commit(ctx)`,
     },
   },
   {
@@ -357,42 +481,47 @@ sales.Register(router, queries, accounting.OnInvoice, vat.CalcLine)`,
     code: 'SYS-02',
     name: 'GenZ',
     tagline: {
-      en: 'Wellness Platform, Unified Payments, Bosta Shipping & S3 Cutover',
-      ar: 'منصة وسوق متكامل بمدفوعات موحدة وشحن Bosta وترحيل S3',
+      en: 'Unified Checkout, Bosta Logistics & Verified S3 Cutover',
+      ar: 'مدفوعات موحدة وشحن Bosta وترحيل S3 موثّق',
     },
-    category: { en: 'NestJS · Next.js · PostgreSQL · Payments & Shipping', ar: 'NestJS · Next.js · مدفوعات وشحن وسحابة' },
+    category: { en: 'NestJS · Next.js · PostgreSQL · Payments', ar: 'NestJS · Next.js · مدفوعات وشحن وسحابة' },
     period: { en: 'May 2023 – Present', ar: 'مايو 2023 – حتى الآن' },
     imagePath: '/projects/genzapp.svg',
     externalUrl: 'https://genzapp.com',
     linkLabel: { en: 'genzapp.com', ar: 'genzapp.com' },
     headlineMetric: { en: 'Unified Checkout + 0 Broken S3 Links', ar: 'دفع موحّد + صفر روابط S3 مكسورة' },
-    metricSub: {
-      en: 'Paymob + Kashier · Bosta Shipping · Azure Blob → AWS S3 · WhatsApp · Turnstile',
-      ar: 'Paymob وKashier · شحن Bosta · ترحيل Azure → S3 · إشعارات WhatsApp · Turnstile',
-    },
     description: {
-      en: 'Production wellness platform and marketplace engineered with a shared Paymob/Kashier payment interface, end-to-end Bosta shipping webhooks, zero-broken-link Azure-to-S3 media migration, WhatsApp notifications, and Cloudflare Turnstile protection.',
-      ar: 'منصة وسوق إلكتروني إنتاجي يجمع بوابتي Paymob وKashier خلف واجهة دفع موحدة، وتكامل شحن Bosta الكامل، وترحيل الوسائط من Azure Blob إلى AWS S3 بدون روابط مكسورة، وإشعارات WhatsApp وحماية Cloudflare Turnstile.',
+      en: 'Live wellness marketplace with one shared Paymob/Kashier checkout adapter, end-to-end Bosta shipping webhooks, a dry-run verified Azure Blob → AWS S3 migration, WhatsApp notifications, and Cloudflare Turnstile.',
+      ar: 'سوق إلكتروني حي بواجهة دفع مشتركة لـ Paymob وKashier، وتكامل شحن Bosta الكامل عبر Webhooks، وترحيل موثّق من Azure Blob إلى AWS S3 بلا روابط مكسورة مع إشعارات WhatsApp وحماية Turnstile.',
     },
     highlights: {
       en: [
-        'Unified Paymob and Kashier behind one shared payment interface keeping order & payment status in sync.',
-        'Built full Bosta shipping integration: pickup locations, quotes, shipments, and webhook-driven order tracking.',
-        'Migrated media from Azure Blob Storage to AWS S3 with zero broken links (dry run, validation, DB URL rewrite), plus WhatsApp notifications, moderation, and Cloudflare Turnstile.',
+        'One shared payment adapter keeps Paymob and Kashier webhook state synchronized with PostgreSQL order records.',
+        'Scripted dry run → bulk S3 upload → ETag validation → atomic database URL rewrite eliminated broken links.',
       ],
       ar: [
-        'دمج Paymob وKashier خلف واجهة دفع مشتركة تضمن تزامن حالة الطلب والدفع بدقة.',
-        'بناء تكامل شحن Bosta: مواقع الاستلام، عروض الأسعار، إنشاء الشحنات، وتتبع الطلبات عبر Webhooks.',
-        'ترحيل الوسائط من Azure Blob إلى AWS S3 بلا روابط مكسورة مع إشعارات WhatsApp والرقابة وحماية Cloudflare Turnstile.',
+        'واجهة دفع موحدة تحافظ على تزامن أحداث Paymob وKashier مع حالة الطلبات في PostgreSQL.',
+        'ترحيل مؤتمت عبر محاكاة مسبقة وتحقق ETag وتحديث ذري لروابط قاعدة البيانات بدون أي رابط مكسور.',
       ],
     },
-    stack: ['React', 'Next.js', 'NestJS', 'PostgreSQL', 'Paymob', 'Kashier', 'Bosta', 'AWS S3', 'Azure Blob', 'Turnstile'],
+    stack: ['React', 'Next.js', 'NestJS', 'PostgreSQL', 'Paymob', 'Kashier', 'Bosta', 'AWS S3'],
     codeSnippet: {
-      label: 'Shared Payment Adapter + Verified S3 Cutover',
+      label: {
+        en: 'TypeScript — Idempotent Multi-Gateway Webhook Sync (Paymob / Kashier)',
+        ar: 'TypeScript — مزامنة Webhooks موحدة ومحصّنة (Paymob / Kashier)',
+      },
       language: 'ts',
-      code: `interface CheckoutGateway { createIntent(order: Order): Promise<PaymentSession>; }
-// Unified Paymob & Kashier state sync + Bosta webhook tracking
-await migrateMediaAzureToS3({ dryRunFirst: true, verifyEtag: true, rewriteDbUrls: true });`,
+      code: `async function handlePaymentWebhook(provider: 'paymob' | 'kashier', raw: unknown) {
+  const event = gateways[provider].verifyAndNormalize(raw);
+  return db.transaction(async (tx) => {
+    const inserted = await tx.insertWebhookEventIfNew(event.idempotencyKey);
+    if (!inserted) return { status: 'duplicate_ignored' };
+
+    await tx.updateOrderPaymentState(event.orderId, event.status, event.amountCents);
+    if (event.status === 'paid') await bostaClient.dispatchShipment(event.orderId);
+    return { status: 'processed' };
+  });
+}`,
     },
   },
   {
@@ -400,8 +529,8 @@ await migrateMediaAzureToS3({ dryRunFirst: true, verifyEtag: true, rewriteDbUrls
     code: 'SYS-03',
     name: 'Leopard',
     tagline: {
-      en: 'ERP, CRM & E-Commerce Platform with Bulk SKU Pipelines',
-      ar: 'منصة ERP وCRM للتجارة الإلكترونية واستيراد المنتجات بالجملة',
+      en: 'ERP, CRM & Nested SKU Bulk Ingestion Pipeline',
+      ar: 'منصة ERP وCRM وخط استيراد المنتجات المتفرعة بالجملة',
     },
     category: { en: 'Node.js · MongoDB · Paymob · ERP/CRM', ar: 'Node.js · MongoDB · Paymob · ERP/CRM' },
     period: { en: 'May 2023 – Present', ar: 'مايو 2023 – حتى الآن' },
@@ -409,42 +538,132 @@ await migrateMediaAzureToS3({ dryRunFirst: true, verifyEtag: true, rewriteDbUrls
     externalUrl: 'https://leopardegy.net',
     linkLabel: { en: 'leopardegy.net', ar: 'leopardegy.net' },
     headlineMetric: { en: '-80% Onboarding (1,000+ SKUs)', ar: 'توفير 80% في إدخال +1,000 منتج' },
-    metricSub: {
-      en: 'Node.js · MongoDB · CSV/Excel Nested Variant Import · Paymob (3+ Methods)',
-      ar: 'Node.js · MongoDB · استيراد CSV/Excel للمنتجات المتفرعة · Paymob (+3 طرق دفع)',
-    },
     description: {
-      en: 'ERP, CRM, and e-commerce platform automating nested product variant ingestion across 1,000+ SKUs alongside multi-method Paymob checkout, vendor management, financial analytics, and asset depreciation.',
-      ar: 'منصة ERP وCRM وتجارة إلكترونية أتمتت إدخال أكثر من 1,000 منتج متفرع عبر CSV/Excel، مع ربط Paymob (+3 وسائل دفع) وإدارة الموردين والتحليلات المالية وإهلاك الأصول.',
+      en: 'Commerce ERP/CRM cutting manual catalog onboarding by 80% across 1,000+ nested SKU variants, paired with multi-method Paymob checkout, vendor workflows, financial analytics, and asset depreciation.',
+      ar: 'منصة ERP وCRM للتجارة خفّضت وقت إدخال المنتجات بنسبة 80% عبر +1,000 منتج متفرع، مع دفع Paymob متعدد الوسائل وإدارة الموردين والتحليلات المالية وإهلاك الأصول.',
     },
     highlights: {
       en: [
-        'Cut manual product onboarding time by 80% across 1,000+ SKUs via CSV/Excel bulk import of nested variants.',
-        'Integrated Paymob (3+ payment methods) alongside vendor management, financial analytics, and asset depreciation.',
+        'Streaming CSV/Excel parser validates parent products + nested variants and upserts in bounded MongoDB bulkWrite chunks.',
+        'Integrated 3+ Paymob payment rails alongside vendor settlement, financial reporting, and depreciation schedules.',
       ],
       ar: [
-        'تقليص وقت إدخال المنتجات اليدوي بنسبة 80% لأكثر من 1,000 منتج متفرع عبر استيراد CSV/Excel.',
-        'تكامل Paymob بأكثر من 3 وسائل دفع مع إدارة الموردين والتحليلات المالية وإهلاك الأصول.',
+        'معالج تدفقي لملفات CSV/Excel يتحقق من المنتجات ومتغيراتها المتداخلة ويخزنها بدفعات MongoDB bulkWrite.',
+        'ربط أكثر من 3 طرق دفع عبر Paymob مع تسويات الموردين والتقارير المالية وجداول إهلاك الأصول.',
       ],
     },
-    stack: ['Node.js', 'MongoDB', 'CSV/Excel Pipelines', 'Paymob', 'ERP/CRM', 'Asset Depreciation'],
+    stack: ['Node.js', 'MongoDB', 'CSV/Excel Pipelines', 'Paymob', 'ERP/CRM'],
     codeSnippet: {
-      label: 'Nested SKU Bulk Import Pipeline',
+      label: {
+        en: 'Node.js + MongoDB — Chunked Nested SKU Bulk Upsert (-80% Onboarding)',
+        ar: 'Node.js + MongoDB — استيراد المنتجات المتفرعة بدفعات bulkWrite',
+      },
       language: 'ts',
-      code: `await ingestNestedSkuWorkbook(csvStream, {
-  batchSize: 250,
-  upsertTarget: mongo.collection('products'),
-}); // -80% manual onboarding across 1,000+ SKUs`,
+      code: `for (const chunk of chunkArray(parsedParents, 250)) {
+  const ops = chunk.map((sku) => ({
+    updateOne: {
+      filter: { skuCode: sku.code },
+      update: { $set: { title: sku.title, variants: sku.variants, updatedAt: new Date() } },
+      upsert: true,
+    },
+  }));
+  await productsCollection.bulkWrite(ops, { ordered: false });
+}`,
     },
   },
 ];
 
-export const STAGE_METADATA: Record<SystemId, { code: string; name: string; sub: string }> = {
-  namy: { code: 'SYS-01', name: 'Namy', sub: 'Go DDD · 8 Core Modules · 180+ Endpoints' },
-  genzapp: { code: 'SYS-02', name: 'GenZ', sub: 'Paymob + Kashier · Bosta · Azure → AWS S3' },
-  leopard: { code: 'SYS-03', name: 'Leopard', sub: '1,000+ SKUs (-80%) · Paymob · ERP/CRM' },
-  refund: { code: 'EXP-02', name: 'Refund API Platform', sub: '-65% PG Latency · Recursive CTEs · Iyzico' },
-  mednet: { code: 'EXP-04', name: 'Medical Network (MedNet)', sub: 'GIST · PostGIS · Casbin · LangChain / LangGraph RAG' },
+export const STAGE_METADATA: Record<SystemId, StageMetadataEntry> = {
+  namy: {
+    code: 'SYS-01',
+    name: { en: 'Namy', ar: 'نامي — Namy' },
+    sub: {
+      en: 'Go DDD · 8 Core Modules · 180+ Endpoints',
+      ar: 'Go DDD · 8 وحدات أساسية · +180 نقطة API',
+    },
+    legend: [
+      { color: '#38bdf8', label: { en: 'Go DDD Core', ar: 'نواة Go DDD' } },
+      { color: '#34d399', label: { en: 'Stock & Valuation', ar: 'المخزون والتقييم' } },
+      { color: '#f59e0b', label: { en: 'VAT & Ledger', ar: 'الضريبة والمحاسبة' } },
+    ],
+    nodeCallouts: [
+      { position: [0, 1.55, 0], color: '#38bdf8', label: { en: 'Go DDD · sqlc', ar: 'Go DDD · sqlc' } },
+      { position: [-1.75, 0.35, 0.65], color: '#34d399', label: { en: 'Stock Reserve', ar: 'حجز المخزون' } },
+      { position: [1.75, 0.25, -0.55], color: '#f59e0b', label: { en: 'VAT Journal', ar: 'قيد VAT' } },
+    ],
+  },
+  genzapp: {
+    code: 'SYS-02',
+    name: { en: 'GenZ', ar: 'منصة GenZ' },
+    sub: {
+      en: 'Paymob + Kashier · Bosta · Azure → AWS S3',
+      ar: 'Paymob وKashier · شحن Bosta · ترحيل S3',
+    },
+    legend: [
+      { color: '#38bdf8', label: { en: 'Unified Payment Rail', ar: 'واجهة الدفع الموحدة' } },
+      { color: '#a78bfa', label: { en: 'Bosta Webhooks', ar: 'شحن Bosta' } },
+      { color: '#34d399', label: { en: 'Verified S3 Cutover', ar: 'ترحيل S3 الموثّق' } },
+    ],
+    nodeCallouts: [
+      { position: [-1.65, 0.65, 0.5], color: '#38bdf8', label: { en: 'Paymob + Kashier', ar: 'Paymob وKashier' } },
+      { position: [0, 1.5, 0], color: '#a78bfa', label: { en: 'Bosta Webhooks', ar: 'شحن Bosta' } },
+      { position: [1.7, 0.45, -0.4], color: '#34d399', label: { en: 'AWS S3 · ETag', ar: 'AWS S3 · ETag' } },
+    ],
+  },
+  leopard: {
+    code: 'SYS-03',
+    name: { en: 'Leopard', ar: 'منصة Leopard' },
+    sub: {
+      en: '1,000+ SKUs (-80%) · Paymob · ERP/CRM',
+      ar: '+1,000 منتج (-80%) · Paymob · ERP/CRM',
+    },
+    legend: [
+      { color: '#38bdf8', label: { en: 'CSV/Excel Batch', ar: 'استيراد CSV/Excel' } },
+      { color: '#34d399', label: { en: 'MongoDB Upsert', ar: 'تخزين MongoDB' } },
+      { color: '#f59e0b', label: { en: 'Paymob & Ledger', ar: 'Paymob والإهلاك' } },
+    ],
+    nodeCallouts: [
+      { position: [-1.6, 0.85, 0.45], color: '#38bdf8', label: { en: 'CSV/Excel Stream', ar: 'تدفق CSV/Excel' } },
+      { position: [0, 1.5, 0], color: '#34d399', label: { en: 'MongoDB bulkWrite', ar: 'MongoDB bulkWrite' } },
+      { position: [1.7, 0.25, -0.45], color: '#f59e0b', label: { en: 'Paymob + Ledger', ar: 'Paymob والإهلاك' } },
+    ],
+  },
+  refund: {
+    code: 'EXP-02',
+    name: { en: 'Refund API Platform', ar: 'منصة Refund API' },
+    sub: {
+      en: '-65% PG Latency · Recursive CTEs · Iyzico',
+      ar: '-65% زمن PG · Recursive CTEs · Iyzico',
+    },
+    legend: [
+      { color: '#38bdf8', label: { en: 'Partial Index (-65%)', ar: 'فهرس جزئي (-65%)' } },
+      { color: '#a78bfa', label: { en: 'Recursive CTE Rollup', ar: 'تجميع Recursive CTE' } },
+      { color: '#34d399', label: { en: 'Idempotency Shield', ar: 'حماية Idempotency' } },
+    ],
+    nodeCallouts: [
+      { position: [-1.65, 0.65, 0.4], color: '#38bdf8', label: { en: 'Partial Index -65%', ar: 'فهرس جزئي -65%' } },
+      { position: [0, 1.5, 0], color: '#a78bfa', label: { en: 'Recursive CTE', ar: 'Recursive CTE' } },
+      { position: [1.7, 0.35, -0.5], color: '#34d399', label: { en: 'Iyzico Idempotency', ar: 'حماية Iyzico' } },
+    ],
+  },
+  mednet: {
+    code: 'EXP-04',
+    name: { en: 'Medical Network (MedNet)', ar: 'الشبكة الطبية (MedNet)' },
+    sub: {
+      en: 'GIST · PostGIS · Casbin · LangChain / LangGraph RAG',
+      ar: 'GIST · PostGIS · Casbin · LangChain وLangGraph RAG',
+    },
+    legend: [
+      { color: '#f43f5e', label: { en: 'GIST 23P01 Lock', ar: 'قفل GIST 23P01' } },
+      { color: '#34d399', label: { en: 'PostGIS Radar', ar: 'بحث PostGIS' } },
+      { color: '#38bdf8', label: { en: 'LangGraph RAG', ar: 'وكيل LangGraph RAG' } },
+    ],
+    nodeCallouts: [
+      { position: [-1.65, 0.65, 0.45], color: '#f43f5e', label: { en: 'GIST 23P01 Lock', ar: 'قفل GIST 23P01' } },
+      { position: [0, 1.5, 0], color: '#34d399', label: { en: 'PostGIS ST_Distance', ar: 'بحث PostGIS' } },
+      { position: [1.7, 0.4, -0.45], color: '#38bdf8', label: { en: 'LangGraph · Pinecone', ar: 'LangGraph · Pinecone' } },
+    ],
+  },
 };
 
 export const STAGE_SIMULATIONS: Record<SystemId, StageSimulationSpec> = {
@@ -456,16 +675,36 @@ export const STAGE_SIMULATIONS: Record<SystemId, StageSimulationSpec> = {
     },
     phases: [
       {
-        en: '[1/3] Purchase Receipt → Warehouse rack stock valuation updated (Goose / sqlc)',
-        ar: '[1/3] إيصال شراء ← تحديث تقييم المخزون ورفوف المستودع (Goose / sqlc)',
+        en: 'Purchase Receipt → Warehouse rack stock valuation updated (Goose / sqlc)',
+        ar: 'إيصال شراء ← تحديث تقييم المخزون ورفوف المستودع (Goose / sqlc)',
       },
       {
-        en: '[2/3] Sales Order → Inventory reservation locked across warehouse transfer',
-        ar: '[2/3] أمر بيع ← قفل حجز المخزون والتحويل بين المخازن',
+        en: 'Sales Order → Inventory reservation locked across warehouse transfer',
+        ar: 'أمر بيع ← قفل حجز المخزون والتحويل بين المخازن',
       },
       {
-        en: '[3/3] Invoice Issued → Line-level VAT computed & Accounting journal posted',
-        ar: '[3/3] إصدار الفاتورة ← حساب ضريبة القيمة المضافة وترحيل القيد المحاسبي',
+        en: 'Invoice Issued → Line-level VAT computed & Accounting journal posted',
+        ar: 'إصدار الفاتورة ← حساب ضريبة القيمة المضافة وترحيل القيد المحاسبي',
+      },
+    ],
+    auditEvents: [
+      {
+        level: 'info',
+        code: 'PGX.TX',
+        message: { en: 'BEGIN READ COMMITTED · ReserveWarehouseStock(sku_409, qty=12)', ar: 'بدء معاملة PGX · حجز المخزون (sku_409، الكمية 12)' },
+        latency: '3.1ms',
+      },
+      {
+        level: 'warn',
+        code: 'VAT.LINE',
+        message: { en: 'Computed 14% VAT in integer cents · balanced debit/credit rows', ar: 'حساب ضريبة 14% بوحدة القرش وتوازن قيود المدين والدائن' },
+        latency: '1.4ms',
+      },
+      {
+        level: 'ok',
+        code: 'COMMIT',
+        message: { en: 'Journal #INV-8421 committed · 0 inventory valuation drift', ar: 'اعتماد القيد #INV-8421 · صفر فرق في تقييم المخزون' },
+        latency: '4.8ms',
       },
     ],
   },
@@ -477,16 +716,36 @@ export const STAGE_SIMULATIONS: Record<SystemId, StageSimulationSpec> = {
     },
     phases: [
       {
-        en: '[1/3] Paymob + Kashier merged behind one shared payment interface',
-        ar: '[1/3] دمج Paymob وKashier خلف واجهة دفع موحدة ومتزامنة',
+        en: 'Paymob + Kashier merged behind one shared payment interface',
+        ar: 'دمج Paymob وKashier خلف واجهة دفع موحدة ومتزامنة',
       },
       {
-        en: '[2/3] Bosta Shipping → Pickup, quote & live webhook parcel tracking active',
-        ar: '[2/3] شحن Bosta ← استلام وعرض سعر وتتبع الشحنة عبر Webhooks',
+        en: 'Bosta Shipping → Pickup, quote & live webhook parcel tracking active',
+        ar: 'شحن Bosta ← استلام وعرض سعر وتتبع الشحنة عبر Webhooks',
       },
       {
-        en: '[3/3] Azure Blob → AWS S3 ETag verified & PostgreSQL URLs rewritten (0 broken)',
-        ar: '[3/3] ترحيل Azure → AWS S3 مع تحقق ETag وتحديث روابط PostgreSQL بلا أخطاء',
+        en: 'Azure Blob → AWS S3 ETag verified & PostgreSQL URLs rewritten (0 broken)',
+        ar: 'ترحيل Azure → AWS S3 مع تحقق ETag وتحديث روابط PostgreSQL بلا أخطاء',
+      },
+    ],
+    auditEvents: [
+      {
+        level: 'info',
+        code: 'PAY.SYNC',
+        message: { en: 'Paymob/Kashier webhook verified · order #GZ-2914 marked paid', ar: 'تحقق Webhook لـ Paymob/Kashier · تحديث الطلب #GZ-2914' },
+        latency: '18ms',
+      },
+      {
+        level: 'info',
+        code: 'BOSTA',
+        message: { en: 'Shipment AWB created · webhook tracking bound to order state', ar: 'إنشاء بوليصة شحن Bosta وربط التتبع بحالة الطلب' },
+        latency: '42ms',
+      },
+      {
+        level: 'ok',
+        code: 'S3.ETAG',
+        message: { en: 'Azure → S3 ETag parity 100% · PG media URLs rewritten (0 broken)', ar: 'تطابق ETag بنسبة 100% وتحديث روابط PostgreSQL بلا أخطاء' },
+        latency: '9.6ms',
       },
     ],
   },
@@ -498,16 +757,36 @@ export const STAGE_SIMULATIONS: Record<SystemId, StageSimulationSpec> = {
     },
     phases: [
       {
-        en: '[1/3] CSV/Excel Stream → Nested product variants parsed in parallel batches',
-        ar: '[1/3] ملفات CSV/Excel ← تفكيك المتغيرات المتداخلة على دفعات متوازية',
+        en: 'CSV/Excel Stream → Nested product variants parsed in parallel batches',
+        ar: 'ملفات CSV/Excel ← تفكيك المتغيرات المتداخلة على دفعات متوازية',
       },
       {
-        en: '[2/3] MongoDB Upsert → 1,000+ SKUs indexed (-80% manual onboarding time)',
-        ar: '[2/3] تخزين MongoDB ← فهرسة +1,000 منتج بتقليل 80% من وقت الإدخال',
+        en: 'MongoDB Upsert → 1,000+ SKUs indexed (-80% manual onboarding time)',
+        ar: 'تخزين MongoDB ← فهرسة +1,000 منتج بتقليل 80% من وقت الإدخال',
       },
       {
-        en: '[3/3] Paymob (3+ Rails) → Checkout settled & fixed-asset depreciation updated',
-        ar: '[3/3] مدفوعات Paymob (+3 طرق) ← تسوية الدفع وتحديث جداول إهلاك الأصول',
+        en: 'Paymob (3+ Rails) → Checkout settled & fixed-asset depreciation updated',
+        ar: 'مدفوعات Paymob (+3 طرق) ← تسوية الدفع وتحديث جداول إهلاك الأصول',
+      },
+    ],
+    auditEvents: [
+      {
+        level: 'info',
+        code: 'CSV.PARSE',
+        message: { en: 'Validated 1,048 SKUs & nested variants · 4 chunks x 250', ar: 'التحقق من 1,048 منتجاً ومتغيراتها على 4 دفعات × 250' },
+        latency: '27ms',
+      },
+      {
+        level: 'ok',
+        code: 'MONGO.BULK',
+        message: { en: 'bulkWrite({ ordered: false }) · 1,048 upserted (-80% onboarding)', ar: 'تنفيذ bulkWrite لـ 1,048 منتجاً بتوفير 80% من الوقت' },
+        latency: '64ms',
+      },
+      {
+        level: 'warn',
+        code: 'LEDGER',
+        message: { en: 'Paymob settlement & monthly asset depreciation posted', ar: 'تسوية Paymob وترحيل جداول إهلاك الأصول الشهرية' },
+        latency: '11ms',
       },
     ],
   },
@@ -519,16 +798,36 @@ export const STAGE_SIMULATIONS: Record<SystemId, StageSimulationSpec> = {
     },
     phases: [
       {
-        en: '[1/3] EXPLAIN ANALYZE → Partial composite index beats Seq Scan (-65% latency)',
-        ar: '[1/3] EXPLAIN ANALYZE ← الفهرس الجزئي يتفوق على Seq Scan بتوفير 65% زمن',
+        en: 'EXPLAIN ANALYZE → Partial composite index beats Seq Scan (-65% latency)',
+        ar: 'EXPLAIN ANALYZE ← الفهرس الجزئي يتفوق على Seq Scan بتوفير 65% زمن',
       },
       {
-        en: '[2/3] Recursive CTE → Nested debit/credit rollups aggregated via window functions',
-        ar: '[2/3] Recursive CTE ← تجميع المدين والدائن عبر شجرة الحسابات الهرمية',
+        en: 'Recursive CTE → Nested debit/credit rollups aggregated via window functions',
+        ar: 'Recursive CTE ← تجميع المدين والدائن عبر شجرة الحسابات الهرمية',
       },
       {
-        en: '[3/3] Iyzico Shield → Duplicate webhook bounced · backoff retry protects ledger',
-        ar: '[3/3] درع Iyzico ← صد الـ Webhook المكرر وحماية الأحداث بإعادة المحاولة',
+        en: 'Iyzico Shield → Duplicate webhook bounced · backoff retry protects ledger',
+        ar: 'درع Iyzico ← صد الـ Webhook المكرر وحماية الأحداث بإعادة المحاولة',
+      },
+    ],
+    auditEvents: [
+      {
+        level: 'info',
+        code: 'PG.IDX',
+        message: { en: 'Index Only Scan · latency dropped 142ms → 49ms (-65%)', ar: 'فحص فهرس جزئي · هبوط الزمن من 142ms إلى 49ms (-65%)' },
+        latency: '49ms',
+      },
+      {
+        level: 'guard',
+        code: 'IDEMP.HIT',
+        message: { en: 'Duplicate Iyzico key ev_9f3a blocked · 0 double charges', ar: 'صد مفتاح Iyzico المكرر ev_9f3a · صفر خصم مكرر' },
+        latency: '1.9ms',
+      },
+      {
+        level: 'ok',
+        code: 'CTE.ROLLUP',
+        message: { en: 'Recursive ledger rollup reconciled across 4 account depths', ar: 'تطابق تجميع الحسابات الهرمية عبر 4 مستويات محاسبية' },
+        latency: '12ms',
       },
     ],
   },
@@ -540,16 +839,36 @@ export const STAGE_SIMULATIONS: Record<SystemId, StageSimulationSpec> = {
     },
     phases: [
       {
-        en: '[1/3] GIST Exclusion Lock → Concurrent booking rejected (23P01), 0 overlaps',
-        ar: '[1/3] قيد GIST ← رفض الحجز المتزامن المتداخل (23P01) ومنع التضارب',
+        en: 'GIST Exclusion Lock → Concurrent booking rejected (23P01), 0 overlaps',
+        ar: 'قيد GIST ← رفض الحجز المتزامن المتداخل (23P01) ومنع التضارب',
       },
       {
-        en: '[2/3] PostGIS Radar → ST_Distance sweep locating nearby clinics, labs & pharmacies',
-        ar: '[2/3] رادار PostGIS ← مسح جغرافي لأقرب العيادات والمعامل والصيدليات',
+        en: 'PostGIS Radar → ST_Distance sweep locating nearby clinics, labs & pharmacies',
+        ar: 'رادار PostGIS ← مسح جغرافي لأقرب العيادات والمعامل والصيدليات',
       },
       {
-        en: '[3/3] LangChain + LangGraph RAG → Query → Pinecone vectors → Gemini/Qwen grounded Q&A',
-        ar: '[3/3] وكيل LangChain وLangGraph RAG ← استرجاع Pinecone واستدلال Gemini/Qwen',
+        en: 'LangChain + LangGraph RAG → Query → Pinecone vectors → Gemini/Qwen grounded Q&A',
+        ar: 'وكيل LangChain وLangGraph RAG ← استرجاع Pinecone واستدلال Gemini/Qwen',
+      },
+    ],
+    auditEvents: [
+      {
+        level: 'guard',
+        code: 'PG.23P01',
+        message: { en: 'EXCLUDE USING GIST rejected overlapping slot · 0 double-bookings', ar: 'قيد GIST رفض الموعد المتداخل (23P01) · صفر تضارب' },
+        latency: '2.3ms',
+      },
+      {
+        level: 'info',
+        code: 'POSTGIS',
+        message: { en: 'ST_DWithin spatial query returned 6 nearby clinics within 3km', ar: 'استعلام PostGIS أرجع 6 عيادات قريبة ضمن نطاق 3 كم' },
+        latency: '7.8ms',
+      },
+      {
+        level: 'ok',
+        code: 'LANGGRAPH',
+        message: { en: 'Pinecone top-4 chunks retrieved → Gemini/Qwen grounded answer', ar: 'استرجاع top-4 من Pinecone وإجابة موثّقة عبر Gemini/Qwen' },
+        latency: '310ms',
       },
     ],
   },
@@ -560,42 +879,42 @@ export const BLUEPRINT_SCENARIOS: BlueprintScenario[] = [
     id: 'bp-erp',
     linkedSystemId: 'namy',
     title: {
-      en: 'Multi-Tenant ERP, Inventory & Accounting Core',
+      en: 'Multi-Tenant ERP, Inventory & Accounting',
       ar: 'نظام ERP متعدد المستأجرين للمخزون والمحاسبة',
     },
     promptExample: {
-      en: 'Design a Go modular monolith connecting warehouse inventory, purchasing receipts, VAT invoicing, and accounting.',
-      ar: 'تصميم نظام ERP بلغة Go يربط المخازن وإيصالات الشراء بالفواتير والضرائب والقيود المحاسبية.',
+      en: 'Go modular monolith connecting warehouse inventory, VAT invoicing, and accounting.',
+      ar: 'نظام ERP بلغة Go يربط المخازن بالفواتير والضرائب والقيود المحاسبية.',
     },
     keywords: ['erp', 'commerce', 'store', 'tenant', 'inventory', 'accounting', 'ddd', 'go', 'vat', 'مخازن', 'محاسبة', 'متجر'],
     boundedContexts: {
-      en: '8 Core Go DDD Modules: Catalog, Inventory, Purchasing, Sales, Accounting, CRM, Taxation, and Payments (180+ REST endpoints).',
-      ar: '8 وحدات Go DDD أساسية: الكتالوج، المخزون، المشتريات، المبيعات، المحاسبة، CRM، الضرائب، والمدفوعات (+180 نقطة اتصال).',
+      en: '8 Go DDD Modules: Catalog, Inventory, Purchasing, Sales, Accounting, CRM, Taxation, and Payments (180+ REST APIs).',
+      ar: '8 وحدات Go DDD: الكتالوج، المخزون، المشتريات، المبيعات، المحاسبة، CRM، الضرائب، والمدفوعات (+180 نقطة API).',
     },
     databaseStrategy: {
-      en: 'PostgreSQL migrations with Goose + compile-time safe sqlc/pgx queries enforcing atomic stock reservations, transfers, and journal entries.',
-      ar: 'هجرات PostgreSQL عبر Goose واستعلامات آمنة الأنواع بـ sqlc وpgx لضمان تزامن حجز المخزون والتحويلات والقيود المالية.',
+      en: 'PostgreSQL migrations with Goose + compile-time safe sqlc/pgx queries enforcing atomic stock reservations and journal entries.',
+      ar: 'هجرات PostgreSQL عبر Goose واستعلامات آمنة الأنواع بـ sqlc وpgx لضمان تزامن حجز المخزون والقيود المالية.',
     },
     aiRagIntegration: {
-      en: 'Attach a Python LangGraph operations assistant over OpenAPI specs for natural-language inventory audits and variance summaries.',
-      ar: 'إضافة مساعد عمليات بـ Python LangGraph فوق عقود OpenAPI لمراجعة المخزون وتلخيص الفروقات المالية باللغة الطبيعية.',
+      en: 'Python LangGraph operations assistant over OpenAPI specs for natural-language inventory audits and variance reporting.',
+      ar: 'مساعد عمليات بـ Python LangGraph فوق عقود OpenAPI لمراجعة المخزون وتلخيص الفروقات المالية باللغة الطبيعية.',
     },
     productionGuarantees: {
-      en: 'Stock movements automatically reconcile with inventory valuation, sales invoices, and line-level VAT with zero drift.',
+      en: 'Stock movements automatically reconcile with inventory valuation, sales invoices, and line-level VAT with zero ledger drift.',
       ar: 'تطابق تلقائي بين حركات المخزون وتقييمه وفواتير المبيعات وضريبة القيمة المضافة لكل بند دون أخطاء حسابية.',
     },
     provenProjects: [
       {
         systemId: 'namy',
         scrollTargetKey: 'proj-namy',
-        name: 'Namy',
-        proof: { en: '8 Go DDD modules · 180+ endpoints', ar: '8 وحدات Go DDD · +180 نقطة API' },
+        name: { en: 'Namy', ar: 'Namy' },
+        proof: { en: '8 Go DDD modules · 180+ APIs', ar: '8 وحدات Go DDD · +180 نقطة' },
       },
       {
         systemId: 'leopard',
         scrollTargetKey: 'proj-leopard',
-        name: 'Leopard',
-        proof: { en: '-80% onboarding across 1,000+ SKUs', ar: 'توفير 80% لإدخال +1,000 منتج' },
+        name: { en: 'Leopard', ar: 'Leopard' },
+        proof: { en: '-80% onboarding (1,000+ SKUs)', ar: 'توفير 80% (+1,000 منتج)' },
       },
     ],
     recommendedStack: ['Go', 'DDD', 'PostgreSQL', 'sqlc', 'pgx', 'Goose', 'OpenAPI'],
@@ -604,74 +923,74 @@ export const BLUEPRINT_SCENARIOS: BlueprintScenario[] = [
     id: 'bp-ai-health',
     linkedSystemId: 'mednet',
     title: {
-      en: 'Concurrency-Safe Booking + Agentic Medical RAG',
-      ar: 'نظام حجز مانع للتداخل + وكيل Agentic RAG',
+      en: 'Concurrency-Safe Booking + Medical RAG',
+      ar: 'نظام حجز مانع للتداخل + وكيل RAG طبي',
     },
     promptExample: {
-      en: 'Build a clinic booking system that cannot double-book, finds nearby providers, and answers patient questions with RAG.',
-      ar: 'بناء نظام حجز عيادات يمنع تداخل المواعيد، يبحث عن أقرب المزودين، ويجيب عن أسئلة المرضى بـ RAG.',
+      en: 'Clinic booking system that cannot double-book, finds nearby providers, and answers questions with RAG.',
+      ar: 'نظام حجز عيادات يمنع تداخل المواعيد ويبحث عن أقرب المزودين ويجيب بـ RAG.',
     },
     keywords: ['rag', 'ai', 'agent', 'langchain', 'langgraph', 'gemini', 'medical', 'health', 'clinic', 'booking', 'postgis', 'casbin', 'react', 'ذكاء', 'طبي', 'حجز'],
     boundedContexts: {
-      en: 'Go (Fiber, GORM) Clinical Core, React/Next.js Portal, PostgreSQL GIST Scheduler, PostGIS Geospatial Search, Casbin RBAC, Python LangChain/LangGraph AI Service.',
-      ar: 'نواة عيادية بـ Go (Fiber وGORM)، واجهة React/Next.js، مجدول GIST في PostgreSQL، بحث جغرافي PostGIS، صلاحيات Casbin، وخدمة LangChain/LangGraph في Python.',
+      en: 'Go (Fiber, GORM) Clinical Core, React/Next.js Portal, PostgreSQL GIST Scheduler, PostGIS Search, Casbin RBAC, and Python LangGraph AI.',
+      ar: 'نواة عيادية بـ Go (Fiber وGORM)، واجهة React/Next.js، مجدول GIST، بحث PostGIS، صلاحيات Casbin، وخدمة LangGraph في Python.',
     },
     databaseStrategy: {
-      en: 'PostgreSQL EXCLUDE USING GIST constraints on (provider_id, slot_range) inside Go transactions + PostGIS spatial indexing.',
+      en: 'PostgreSQL EXCLUDE USING GIST constraints on (provider_id, slot_range) inside Go transactions plus PostGIS spatial indexing.',
       ar: 'قيود EXCLUDE USING GIST في PostgreSQL داخل معاملات Go مع فهارس PostGIS الجغرافية.',
     },
     aiRagIntegration: {
-      en: 'Python LangChain & LangGraph agentic RAG workflow with structured tool calling, Pinecone vector retrieval, and Gemini/Qwen reasoning.',
-      ar: 'سير عمل Agentic RAG بـ LangChain وLangGraph في Python مع Tool Calling واسترجاع متجهي من Pinecone واستدلال عبر Gemini وQwen.',
+      en: 'Python LangChain & LangGraph agentic RAG workflow with structured tool calling, Pinecone retrieval, and Gemini/Qwen reasoning.',
+      ar: 'سير عمل Agentic RAG بـ LangChain وLangGraph في Python مع Tool Calling واسترجاع Pinecone واستدلال Gemini/Qwen.',
     },
     productionGuarantees: {
-      en: 'ACID zero double-bookings under concurrent load, Casbin role isolation, email OTP auth, and grounded medical Q&A.',
+      en: 'ACID zero double-bookings under concurrent traffic, Casbin role isolation, email OTP auth, and grounded medical Q&A.',
       ar: 'صفر تعارض مواعيد تحت الضغط المتزامن، عزل صلاحيات بـ Casbin، تحقق OTP، وإجابات طبية موثّقة.',
     },
     provenProjects: [
       {
         systemId: 'mednet',
         scrollTargetKey: 'exp-mednet',
-        name: 'MedNet (Experience)',
-        proof: { en: 'GIST + PostGIS + LangChain/LangGraph RAG', ar: 'قيود GIST + PostGIS + LangChain/LangGraph RAG' },
+        name: { en: 'MedNet', ar: 'MedNet' },
+        proof: { en: 'GIST + PostGIS + LangGraph RAG', ar: 'قيود GIST + PostGIS + LangGraph RAG' },
       },
     ],
-    recommendedStack: ['React', 'Go', 'PostgreSQL', 'PostGIS', 'Python', 'LangChain', 'LangGraph', 'RAG', 'Pinecone'],
+    recommendedStack: ['React', 'Go', 'PostgreSQL', 'PostGIS', 'Python', 'LangChain', 'LangGraph', 'RAG'],
   },
   {
     id: 'bp-fintech',
     linkedSystemId: 'refund',
     title: {
-      en: 'Low-Latency Financial API & Idempotent Webhooks',
-      ar: 'واجهات مالية سريعة ومعالجة مدفوعات بدون تكرار',
+      en: 'Low-Latency Financial API & Webhooks',
+      ar: 'واجهات مالية سريعة وWebhooks محصّنة',
     },
     promptExample: {
-      en: 'Cut slow PostgreSQL API latency, roll up nested ledger accounts, and stop duplicate payment charges from retries.',
-      ar: 'تسريع استعلامات PostgreSQL البطيئة، تجميع الحسابات الهرمية، ومنع الخصم المكرر في المدفوعات.',
+      en: 'Cut slow PostgreSQL API latency, roll up nested accounts, and block duplicate payment webhooks.',
+      ar: 'تسريع استعلامات PostgreSQL البطيئة، تجميع الحسابات الهرمية، ومنع الخصم المكرر.',
     },
-    keywords: ['payment', 'refund', 'finance', 'ledger', 'sql', 'latency', 'slow', 'webhook', 'iyzico', 'stripe', 'دفع', 'مالي', 'بطيء'],
+    keywords: ['payment', 'refund', 'finance', 'ledger', 'sql', 'postgres', 'postgresql', 'latency', 'slow', 'webhook', 'iyzico', 'stripe', 'دفع', 'مالي', 'بطيء'],
     boundedContexts: {
-      en: 'Financial Query Service, Recursive Ledger Reporting Engine, Idempotent Payment Webhook Gateway, Retry Worker.',
+      en: 'Financial Query Service, Recursive Ledger Reporting Engine, Idempotent Payment Webhook Gateway, and Retry Worker.',
       ar: 'خدمة الاستعلامات المالية، محرك التقارير الهرمية، بوابة Webhooks محصّنة ضد التكرار، ومعالج إعادة المحاولة.',
     },
     databaseStrategy: {
-      en: 'EXPLAIN ANALYZE profiling + composite & partial indexes + recursive CTEs and SQL window functions for debit/credit rollups.',
+      en: 'EXPLAIN ANALYZE profiling with composite/partial indexes plus recursive CTEs and SQL window functions for debit/credit rollups.',
       ar: 'تحليل EXPLAIN ANALYZE وفهارس مركبة وجزئية مع Recursive CTEs ودوال النوافذ لتجميع المدين والدائن.',
     },
     aiRagIntegration: {
-      en: 'Structured AI anomaly summary layer reading vetted financial rollups without exposing raw mutating SQL.',
-      ar: 'طبقة ذكاء اصطناعي منظمة لتلخيص التقارير المالية والشذوذات فوق مخرجات قراءة آمنة ومُحقّقة.',
+      en: 'Structured AI variance summaries built over read-only vetted financial rollups without exposing mutating SQL.',
+      ar: 'طبقة ذكاء اصطناعي منظمة لتلخيص التقارير المالية فوق مخرجات قراءة آمنة ومُحقّقة.',
     },
     productionGuarantees: {
-      en: 'Up to 65% lower critical API latency, zero duplicate charges, and zero lost payment events on upstream spikes.',
+      en: 'Up to 65% lower critical API latency, zero duplicate charges, and zero dropped payment events during upstream spikes.',
       ar: 'تقليل زمن الاستجابة الحرج حتى 65%، صفر عمليات خصم مكررة، وصفر أحداث دفع مفقودة.',
     },
     provenProjects: [
       {
         systemId: 'refund',
         scrollTargetKey: 'exp-refund',
-        name: 'Refund API (Experience)',
-        proof: { en: '-65% latency + recursive CTEs + Iyzico', ar: 'تقليل 65% زمن استجابة + Recursive CTEs' },
+        name: { en: 'Refund API', ar: 'Refund API' },
+        proof: { en: '-65% latency + recursive CTEs', ar: 'تقليل 65% زمن + Recursive CTEs' },
       },
     ],
     recommendedStack: ['Node.js', 'PostgreSQL', 'EXPLAIN ANALYZE', 'Recursive CTEs', 'Iyzico', 'Webhooks'],
@@ -680,88 +999,118 @@ export const BLUEPRINT_SCENARIOS: BlueprintScenario[] = [
     id: 'bp-marketplace',
     linkedSystemId: 'genzapp',
     title: {
-      en: 'Live Marketplace Checkout, Shipping & S3 Migration',
-      ar: 'سوق إلكتروني بمدفوعات موحدة وشحن وترحيل S3',
+      en: 'Marketplace Checkout, Bosta & S3 Cutover',
+      ar: 'دفع موحد وشحن Bosta وترحيل S3',
     },
     promptExample: {
-      en: 'Unify Paymob & Kashier checkout, integrate Bosta shipping webhooks, and migrate Azure Blob media to AWS S3.',
-      ar: 'توحيد Paymob وKashier في واجهة دفع واحدة، ربط شحن Bosta، وترحيل ملفات Azure Blob إلى AWS S3.',
+      en: 'Unify Paymob & Kashier checkout, integrate Bosta shipping, and migrate Azure Blob to AWS S3.',
+      ar: 'توحيد Paymob وKashier، ربط شحن Bosta، وترحيل Azure Blob إلى AWS S3.',
     },
     keywords: ['cloud', 'aws', 's3', 'azure', 'migrate', 'bosta', 'shipping', 'kashier', 'paymob', 'whatsapp', 'turnstile', 'شحن', 'ترحيل', 'سحابي'],
     boundedContexts: {
-      en: 'Shared Payment Adapter (Paymob/Kashier), Bosta Shipping Service, Scripted Cloud Migration Runner, WhatsApp & Moderation Engine.',
-      ar: 'واجهة دفع موحدة (Paymob وKashier)، خدمة شحن Bosta، محرك ترحيل سحابي مؤتمت، ونظام إشعارات WhatsApp والرقابة.',
+      en: 'Shared Payment Adapter (Paymob/Kashier), Bosta Shipping Service, Scripted S3 Migration Runner, and Turnstile Guard.',
+      ar: 'واجهة دفع موحدة (Paymob وKashier)، خدمة شحن Bosta، محرك ترحيل سحابي مؤتمت، وحماية Turnstile.',
     },
     databaseStrategy: {
-      en: 'Transactional order/payment status synchronization in PostgreSQL + dry-run validated database URL rewrites for S3 cutover.',
+      en: 'Transactional order/payment state sync in PostgreSQL plus dry-run validated URL rewrites for zero-downtime S3 cutover.',
       ar: 'تزامن ذري لحالة الطلبات والمدفوعات في PostgreSQL مع تحديث روابط السحابة بعد المحاكاة والتحقق.',
     },
     aiRagIntegration: {
-      en: 'Automated marketplace content moderation assistance and contextual customer support workflows with Turnstile bot defense.',
+      en: 'Automated marketplace content moderation and contextual customer support workflows protected by Cloudflare Turnstile.',
       ar: 'مساعد ذكي لمراجعة محتوى السوق ودعم العملاء مع حماية Cloudflare Turnstile ضد البوتات.',
     },
     productionGuarantees: {
-      en: 'Zero broken media links across cloud migration, synced multi-gateway checkout, and real-time webhook shipment tracking.',
+      en: 'Zero broken media links across cloud cutover, synced multi-gateway checkout, and live webhook shipment tracking.',
       ar: 'صفر روابط مكسورة بعد الترحيل السحابي، وتزامن كامل للمدفوعات وتتبع الشحنات الفوري.',
     },
     provenProjects: [
       {
         systemId: 'genzapp',
         scrollTargetKey: 'proj-genzapp',
-        name: 'GenZ',
-        proof: { en: 'Paymob + Kashier + Bosta + Azure → S3', ar: 'Paymob وKashier + Bosta + ترحيل S3' },
+        name: { en: 'GenZ', ar: 'GenZ' },
+        proof: { en: 'Paymob + Kashier + Bosta + S3', ar: 'Paymob وKashier + Bosta + S3' },
       },
     ],
-    recommendedStack: ['NestJS', 'Next.js', 'PostgreSQL', 'Paymob', 'Kashier', 'Bosta', 'AWS S3', 'Turnstile'],
+    recommendedStack: ['NestJS', 'Next.js', 'PostgreSQL', 'Paymob', 'Kashier', 'Bosta', 'AWS S3'],
   },
 ];
 
-export function matchBlueprintScenario(query: string): BlueprintScenario {
+export function matchBlueprintScenario(query: string): BlueprintMatchResult {
   const normalized = query.trim().toLowerCase();
-  if (!normalized) return BLUEPRINT_SCENARIOS[0];
+  if (!normalized) {
+    return { scenario: BLUEPRINT_SCENARIOS[0], matchedKeywords: [], isFallback: true };
+  }
 
   let best = BLUEPRINT_SCENARIOS[0];
-  let bestScore = -1;
+  let bestScore = 0;
+  let bestMatches: string[] = [];
 
   for (const scenario of BLUEPRINT_SCENARIOS) {
     let score = 0;
+    const matched: string[] = [];
     for (const kw of scenario.keywords) {
-      if (normalized.includes(kw)) score += 2;
+      if (normalized.includes(kw)) {
+        score += 2;
+        matched.push(kw);
+      }
     }
-    if (scenario.title.en.toLowerCase().includes(normalized) || scenario.title.ar.includes(normalized)) {
+    if (scenario.title.en.toLowerCase().includes(normalized) || scenario.title.ar.toLowerCase().includes(normalized)) {
       score += 4;
+      matched.push(scenario.title.en);
     }
     if (score > bestScore) {
       bestScore = score;
       best = scenario;
+      bestMatches = matched;
     }
   }
-  return best;
+
+  return {
+    scenario: best,
+    matchedKeywords: bestMatches,
+    isFallback: bestScore === 0,
+  };
 }
 
-export const BILINGUAL_SKILL_GROUPS = [
-  {
-    group: { en: 'Languages', ar: 'لغات البرمجة' },
-    items: ['Go', 'TypeScript', 'JavaScript', 'Python', 'SQL'],
+export const SKILL_TIERS = {
+  coreLabel: {
+    en: 'Core Production Stack',
+    ar: 'التقنيات الأساسية في الإنتاج',
   },
-  {
-    group: { en: 'Backend & Web', ar: 'الباك-إند والويب' },
-    items: ['Node.js', 'NestJS', 'Express.js', 'Chi', 'Gin', 'Fiber', 'REST APIs', 'WebSockets', 'Webhooks', 'OAuth 2.0', 'React', 'Next.js'],
+  coreGroups: [
+    {
+      label: { en: 'Backend & Data', ar: 'الأنظمة الخلفية والبيانات' },
+      primary: 'Go · Node.js · TypeScript · PostgreSQL',
+      detail: {
+        en: 'DDD modular monoliths, sqlc, pgx, Goose, EXPLAIN ANALYZE tuning, recursive CTEs, GIST constraints, PostGIS, Redis, MongoDB',
+        ar: 'معماريات Go DDD، وsqlc وpgx وGoose، وتحسين استعلامات PostgreSQL، وRecursive CTEs، وقيود GIST، وPostGIS، وRedis، وMongoDB',
+      },
+    },
+    {
+      label: { en: 'Frontend & Applied AI', ar: 'الواجهات والذكاء الاصطناعي التطبيقي' },
+      primary: 'React · Next.js · Python · LangChain · LangGraph · RAG',
+      detail: {
+        en: 'NestJS, Fiber, Gin, Chi, tool calling, structured outputs, Pinecone vector search, Gemini & Qwen workflows',
+        ar: 'NestJS وFiber وGin وChi، وTool Calling والمخرجات المنظمة، وبحث Pinecone، ومسارات Gemini وQwen',
+      },
+    },
+  ],
+  supportingLabel: {
+    en: 'Supporting Ecosystem & Integrations',
+    ar: 'البنية التحتية والتكاملات المساندة',
   },
-  {
-    group: { en: 'Data & Databases', ar: 'قواعد البيانات' },
-    items: ['PostgreSQL (query tuning, indexing, recursive CTEs, PostGIS)', 'Redis', 'MongoDB', 'sqlc', 'pgx', 'GORM', 'Goose'],
-  },
-  {
-    group: { en: 'AI & Agentic RAG', ar: 'الذكاء الاصطناعي وRAG' },
-    items: ['LangGraph', 'LangChain', 'RAG', 'Tool Calling', 'Structured Outputs', 'Gemini', 'Qwen', 'Pinecone'],
-  },
-  {
-    group: { en: 'Architecture & Cloud', ar: 'المعمارية والسحابة' },
-    items: ['DDD', 'Clean Architecture', 'OpenAPI/Swagger', 'AWS (EC2, S3)', 'Azure', 'Docker', 'Nginx', 'Linux', 'CI/CD'],
-  },
-  {
-    group: { en: 'Payments & Shipping', ar: 'المدفوعات والشحن' },
-    items: ['Paymob', 'Kashier', 'Iyzico', 'Stripe', 'Bosta'],
-  },
-];
+  supportingRows: [
+    {
+      category: { en: 'Payments & Logistics', ar: 'المدفوعات والشحن' },
+      items: 'Paymob · Kashier · Iyzico · Stripe · Bosta\u00A0Webhooks',
+    },
+    {
+      category: { en: 'Cloud & Architecture', ar: 'السحابة والمعمارية' },
+      items: 'AWS (EC2, S3) · Azure Blob · Docker · Nginx · Linux · CI/CD · OpenAPI · Clean\u00A0Architecture',
+    },
+    {
+      category: { en: 'Auth & Security', ar: 'المصادقة والأمان' },
+      items: 'OAuth 2.0 · Casbin RBAC · Email OTP · Cloudflare Turnstile ·\u00A0WebSockets',
+    },
+  ],
+};

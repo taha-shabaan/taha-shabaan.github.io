@@ -1,61 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
-  <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#27272a" stroke-width="0.7" stroke-opacity="0.5"/>
-    </pattern>
-  </defs>
-  <rect width="1200" height="675" fill="#09090b"/>
-  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="#0b0d12"/>
 
-  <!-- Header -->
-  <rect x="44" y="36" width="1112" height="46" rx="12" fill="#111318" stroke="#27272a"/>
-  <circle cx="72" cy="59" r="5" fill="#52525b"/>
-  <circle cx="90" cy="59" r="5" fill="#52525b"/>
-  <circle cx="108" cy="59" r="5" fill="#38bdf8"/>
-  <text x="136" y="64" fill="#a1a1aa" font-family="monospace" font-size="14">genzapp.com // NestJS · Next.js · Paymob + Kashier · Bosta Shipping · Azure → AWS S3</text>
-  <rect x="988" y="47" width="150" height="24" rx="6" fill="#18181b" stroke="#38bdf8" stroke-opacity="0.45"/>
-  <text x="1063" y="63" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="11">LIVE MARKETPLACE</text>
+  <!-- Precision top rule -->
+  <line x1="56" y1="68" x2="1144" y2="68" stroke="#27272a" stroke-width="1.5"/>
+  <text x="56" y="50" fill="#a1a1aa" font-family="monospace" font-size="18" font-weight="600">SYS-02 · GENZAPP.COM</text>
+  <text x="1144" y="50" text-anchor="end" fill="#7dd3fc" font-family="monospace" font-size="18" font-weight="600">0 BROKEN S3 LINKS</text>
 
   <!-- Title -->
-  <text x="600" y="146" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="12" letter-spacing="2">SYS-04 · PAYMENTS · SHIPPING · CLOUD CUTOVER</text>
-  <text x="600" y="192" text-anchor="middle" fill="#f4f4f5" font-family="sans-serif" font-size="38" font-weight="700">GenZ Platform &amp; Cloud Bridge</text>
+  <text x="56" y="132" fill="#f4f4f5" font-family="sans-serif" font-size="40" font-weight="700">Unified Checkout, Bosta &amp; Cloud Cutover</text>
+  <text x="56" y="168" fill="#a1a1aa" font-family="monospace" font-size="18">NestJS · Next.js · PostgreSQL · Paymob + Kashier · Bosta · Azure Blob → AWS S3</text>
 
-  <!-- Left Node: Unified Checkout & Bosta -->
-  <rect x="76" y="264" width="278" height="246" rx="16" fill="#111318" stroke="#27272a"/>
-  <text x="104" y="308" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="700">COMMERCE RAILS</text>
-  <text x="104" y="346" fill="#f4f4f5" font-family="sans-serif" font-size="24" font-weight="700">Paymob + Kashier</text>
-  <text x="104" y="378" fill="#a1a1aa" font-family="monospace" font-size="12">One shared payment interface</text>
-  <rect x="104" y="402" width="222" height="36" rx="8" fill="#14171f" stroke="#3f3f46"/>
-  <text x="215" y="425" text-anchor="middle" fill="#d4d4d8" font-family="monospace" font-size="11">Bosta Shipping Webhooks</text>
-  <rect x="104" y="450" width="222" height="36" rx="8" fill="#14171f" stroke="#3f3f46"/>
-  <text x="215" y="473" text-anchor="middle" fill="#d4d4d8" font-family="monospace" font-size="11">WhatsApp + CF Turnstile</text>
+  <!-- Left Panel -->
+  <rect x="56" y="214" width="352" height="270" rx="14" fill="#111319" stroke="#27272a" stroke-width="1.5"/>
+  <text x="86" y="258" fill="#7dd3fc" font-family="monospace" font-size="16" font-weight="700">COMMERCE RAILS</text>
+  <text x="86" y="302" fill="#f4f4f5" font-family="sans-serif" font-size="28" font-weight="700">Paymob + Kashier</text>
+  <text x="86" y="338" fill="#a1a1aa" font-family="monospace" font-size="16">Shared Payment Adapter</text>
+  <line x1="86" y1="364" x2="378" y2="364" stroke="#27272a" stroke-width="1"/>
+  <text x="86" y="402" fill="#e4e4e7" font-family="monospace" font-size="16">• Bosta Shipping Webhooks</text>
+  <text x="86" y="438" fill="#e4e4e7" font-family="monospace" font-size="16">• WhatsApp + CF Turnstile</text>
 
-  <!-- Center Parabolic Bridge -->
-  <path d="M 354 385 Q 600 225 846 385" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
-  <path d="M 354 398 Q 600 250 846 398" fill="none" stroke="#52525b" stroke-width="1.2" stroke-dasharray="6 6"/>
-  <circle cx="600" cy="305" r="7" fill="#38bdf8"/>
-  <text x="600" y="352" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="12">Azure Blob → AWS S3</text>
-  <text x="600" y="374" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="11">Zero Broken Links</text>
+  <!-- Center Bridge -->
+  <path d="M 408 350 C 510 245, 690 245, 792 350" fill="none" stroke="#38bdf8" stroke-width="3"/>
+  <circle cx="600" cy="272" r="8" fill="#38bdf8"/>
+  <text x="600" y="330" text-anchor="middle" fill="#f4f4f5" font-family="monospace" font-size="18" font-weight="700">Azure Blob → AWS S3</text>
+  <text x="600" y="362" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="16">Dry Run + ETag Check</text>
 
-  <!-- Right Node: AWS S3 Target -->
-  <rect x="846" y="264" width="278" height="246" rx="16" fill="#111318" stroke="#38bdf8" stroke-opacity="0.5"/>
-  <text x="874" y="308" fill="#38bdf8" font-family="monospace" font-size="12" font-weight="700">VERIFIED STORAGE</text>
-  <text x="874" y="346" fill="#f4f4f5" font-family="sans-serif" font-size="24" font-weight="700">AWS S3 + PG</text>
-  <text x="874" y="378" fill="#a1a1aa" font-family="monospace" font-size="12">Scripted dry run + validation</text>
-  <rect x="874" y="402" width="222" height="36" rx="8" fill="#14171f" stroke="#38bdf8" stroke-opacity="0.45"/>
-  <text x="985" y="425" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="11">Database URL Rewrite</text>
-  <rect x="874" y="450" width="222" height="36" rx="8" fill="#14171f" stroke="#3f3f46"/>
-  <text x="985" y="473" text-anchor="middle" fill="#d4d4d8" font-family="monospace" font-size="11">NestJS · Next.js · PG</text>
+  <!-- Right Panel -->
+  <rect x="792" y="214" width="352" height="270" rx="14" fill="#111319" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="822" y="258" fill="#7dd3fc" font-family="monospace" font-size="16" font-weight="700">VERIFIED STORAGE</text>
+  <text x="822" y="302" fill="#f4f4f5" font-family="sans-serif" font-size="28" font-weight="700">AWS S3 + PG</text>
+  <text x="822" y="338" fill="#a1a1aa" font-family="monospace" font-size="16">Zero-Downtime Cutover</text>
+  <line x1="822" y1="364" x2="1114" y2="364" stroke="#27272a" stroke-width="1"/>
+  <text x="822" y="402" fill="#e4e4e7" font-family="monospace" font-size="16">• Verified Object Manifest</text>
+  <text x="822" y="438" fill="#e4e4e7" font-family="monospace" font-size="16">• Atomic PG URL Rewrite</text>
 
-  <!-- Bottom 4-Stage Pipeline -->
-  <g font-family="monospace" font-size="12" text-anchor="middle" fill="#d4d4d8">
-    <rect x="92" y="556" width="236" height="50" rx="10" fill="#111318" stroke="#27272a"/>
-    <text x="210" y="586">1. Dry-Run Inventory</text>
-    <rect x="354" y="556" width="236" height="50" rx="10" fill="#111318" stroke="#27272a"/>
-    <text x="472" y="586">2. Bulk S3 Transfer</text>
-    <rect x="616" y="556" width="236" height="50" rx="10" fill="#111318" stroke="#27272a"/>
-    <text x="734" y="586">3. Object Validation</text>
-    <rect x="878" y="556" width="230" height="50" rx="10" fill="#111318" stroke="#38bdf8" stroke-opacity="0.5"/>
-    <text x="993" y="586" fill="#7dd3fc">4. PG URL Rewrite</text>
+  <!-- Bottom 4-step Flow Strip -->
+  <g font-family="monospace" font-size="16" text-anchor="middle" fill="#e4e4e7">
+    <rect x="56" y="532" width="254" height="64" rx="10" fill="#111319" stroke="#27272a" stroke-width="1.5"/>
+    <text x="183" y="570">1. Dry-Run Audit</text>
+    <rect x="334" y="532" width="254" height="64" rx="10" fill="#111319" stroke="#27272a" stroke-width="1.5"/>
+    <text x="461" y="570">2. S3 Transfer</text>
+    <rect x="612" y="532" width="254" height="64" rx="10" fill="#111319" stroke="#27272a" stroke-width="1.5"/>
+    <text x="739" y="570">3. ETag Validation</text>
+    <rect x="890" y="532" width="254" height="64" rx="10" fill="#111319" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.5"/>
+    <text x="1017" y="570" fill="#7dd3fc">4. PG URL Rewrite</text>
   </g>
 </svg>
